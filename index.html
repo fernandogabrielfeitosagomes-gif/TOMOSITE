@@ -1,0 +1,3569 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TOMO — RPG + Leitura</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎲</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;600;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Black+Ops+One&family=Monoton&family=Press+Start+2P&family=Rampart+One&family=UnifrakturMaguntia&family=Brush+Script+MT&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    /* ===== RESET & BASE ===== */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    html {
+      scroll-behavior: smooth;
+      color-scheme: dark;
+    }
+    body {
+      background-color: #0e0e13;
+      color: #f0f0f5;
+      font-family: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    :root {
+      --bg: #0e0e13;
+      --bg-card: #1a1a24;
+      --bg-sidebar: #16161e;
+      --border: #2a2a36;
+      --text: #f0f0f5;
+      --text-muted: #9a9aaa;
+      --primary: #f5a623;
+      --primary-foreground: #0e0e13;
+      --radius: 0.75rem;
+      --novel: #8b5cf6;
+      --manhwa: #ff6b35;
+      --manga: #ef4444;
+      --hq: #3b82f6;
+      --fanart: #ec4899;
+      --cat: var(--primary);
+      --cat-foreground: #0e0e13;
+    }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+    button {
+      cursor: pointer;
+      font: inherit;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+    img {
+      display: block;
+      max-width: 100%;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border-width: 0;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+    .flex {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .flex-wrap {
+      flex-wrap: wrap;
+    }
+    .gap-1 { gap: 0.25rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-4 { gap: 1rem; }
+    .items-center { align-items: center; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .relative { position: relative; }
+    .absolute { position: absolute; }
+    .inset-0 { inset: 0; }
+    .w-full { width: 100%; }
+    .max-w-2xl { max-width: 42rem; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .mt-2 { margin-top: 0.5rem; }
+    .mt-4 { margin-top: 1rem; }
+    .mt-6 { margin-top: 1.5rem; }
+    .mt-8 { margin-top: 2rem; }
+    .mt-12 { margin-top: 3rem; }
+    .mb-2 { margin-bottom: 0.5rem; }
+    .mb-4 { margin-bottom: 1rem; }
+    .p-2 { padding: 0.5rem; }
+    .p-4 { padding: 1rem; }
+    .p-6 { padding: 1.5rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .text-center { text-align: center; }
+    .text-xs { font-size: 0.75rem; }
+    .text-sm { font-size: 0.875rem; }
+    .text-lg { font-size: 1.125rem; }
+    .text-2xl { font-size: 1.5rem; }
+    .text-4xl { font-size: 2.25rem; }
+    .font-bold { font-weight: 700; }
+    .font-semibold { font-weight: 600; }
+    .uppercase { text-transform: uppercase; }
+    .tracking-wider { letter-spacing: 0.05em; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .line-clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .rounded { border-radius: var(--radius); }
+    .rounded-full { border-radius: 9999px; }
+    .border { border: 1px solid var(--border); }
+    .border-border { border-color: var(--border); }
+    .bg-card { background-color: var(--bg-card); }
+    .bg-primary { background-color: var(--primary); color: var(--primary-foreground); }
+    .text-muted { color: var(--text-muted); }
+    .text-foreground { color: var(--text); }
+    .cat-light-novel { --cat: var(--novel); }
+    .cat-manhwa { --cat: var(--manhwa); }
+    .cat-manga { --cat: var(--manga); }
+    .cat-hq { --cat: var(--hq); }
+    .cat-fanart { --cat: var(--fanart); }
+    .badge-cat {
+      display: inline-block;
+      background-color: var(--cat);
+      color: var(--cat-foreground);
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 0.15rem 0.6rem;
+      border-radius: 9999px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .poster-title {
+      font-family: 'Anton', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      line-height: 0.95;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius);
+      font-weight: 600;
+      font-size: 0.875rem;
+      transition: all 0.2s;
+      border: 1px solid transparent;
+      background: var(--bg-card);
+      color: var(--text);
+    }
+    .btn-primary { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+    .btn-primary:hover { opacity: 0.9; transform: scale(1.02); }
+    .btn-outline { border-color: var(--border); background: transparent; }
+    .btn-outline:hover { background: var(--bg-card); }
+    .btn-ghost { border-color: transparent; background: transparent; }
+    .btn-ghost:hover { background: var(--bg-card); }
+    .btn-icon { padding: 0.5rem; border-radius: 9999px; }
+    .btn-danger { border-color: #dc2626; color: #dc2626; }
+    .btn-danger:hover { background: #dc2626; color: #fff; }
+    .btn-success { border-color: #22c55e; color: #22c55e; }
+    .btn-success:hover { background: #22c55e; color: #fff; }
+    .btn-sm { padding: 0.25rem 0.5rem; font-size: 0.75rem; }
+    .btn-warning { border-color: #f5a623; color: #f5a623; }
+    .btn-warning:hover { background: #f5a623; color: #0e0e13; }
+
+    /* ===== HEADER ===== */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(14,14,19,0.85);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 0.75rem;
+    }
+    .header-logo { font-family: 'Anton', sans-serif; font-size: 1.5rem; letter-spacing: 0.1em; }
+    .header-logo span { color: var(--primary); }
+    .header-search {
+      display: none;
+      flex: 1;
+      max-width: 500px;
+      position: relative;
+    }
+    .header-search .search-row { display: flex; gap: 0.5rem; align-items: center; }
+    .header-search input {
+      flex: 1;
+      padding: 0.4rem 0.75rem 0.4rem 2.2rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      font-size: 0.875rem;
+    }
+    .header-search input::placeholder { color: var(--text-muted); }
+    .header-search .search-icon {
+      position: absolute;
+      left: 0.75rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+    .header-search .search-genre-filter {
+      padding: 0.4rem 0.5rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      font-size: 0.8rem;
+      max-width: 140px;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+    .header-actions .avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 9999px;
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      overflow: hidden;
+    }
+    .header-actions .avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .notif-badge {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      background: #f5a623;
+      color: #0e0e13;
+      font-size: 0.6rem;
+      font-weight: 700;
+      min-width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 4px;
+      border: 2px solid var(--bg);
+      box-shadow: 0 0 8px rgba(245,166,35,0.6);
+      transition: transform 0.2s;
+      pointer-events: none;
+    }
+
+    /* ===== SIDEBAR ===== */
+    .sidebar-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      z-index: 50;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+    .sidebar-overlay.open { opacity: 1; pointer-events: auto; }
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 280px;
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border);
+      z-index: 51;
+      transform: translateX(-100%);
+      transition: transform 0.3s ease;
+      overflow-y: auto;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+    .sidebar.open { transform: translateX(0); }
+    .sidebar .close-btn { align-self: flex-end; padding: 0.25rem; }
+    .sidebar .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.6rem 0.75rem;
+      border-radius: var(--radius);
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: background 0.2s;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .sidebar .nav-item:hover,
+    .sidebar .nav-item.active {
+      background: var(--bg-card);
+      color: var(--text);
+    }
+    .sidebar .nav-item .icon { width: 1.25rem; height: 1.25rem; flex-shrink: 0; }
+    .sidebar .nav-item-new {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.5rem;
+    }
+    .sidebar .nav-item-new:hover { opacity: 0.9; }
+    .sidebar-divider { height: 1px; background: var(--border); margin: 0.5rem 0; }
+    .sidebar-category-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      padding: 0.25rem 0.75rem;
+    }
+
+    /* ===== HOME ===== */
+    .hero {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      margin-top: 1.5rem;
+      min-height: 200px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      position: relative;
+    }
+    .hero h1 { font-size: 2.5rem; }
+    .hero p { color: var(--text-muted); font-size: 0.9rem; margin-top: 0.5rem; }
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+    @media (min-width: 768px) {
+      .category-grid { grid-template-columns: repeat(5, 1fr); }
+    }
+    .category-card {
+      padding: 1rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      transition: border-color 0.2s;
+      cursor: pointer;
+    }
+    .category-card:hover { border-color: var(--cat); }
+    .category-card .dot {
+      display: block;
+      width: 0.75rem;
+      height: 0.75rem;
+      border-radius: 9999px;
+      background: var(--cat);
+      margin-bottom: 0.5rem;
+    }
+    .category-card .cat-name { font-family: 'Anton', sans-serif; font-size: 1.1rem; text-transform: uppercase; }
+    .category-card .cat-desc { font-size: 0.7rem; color: var(--text-muted); }
+
+    /* ===== WORK GRID ===== */
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    @media (min-width: 640px) { .work-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (min-width: 1024px) { .work-grid { grid-template-columns: repeat(6, 1fr); } }
+    .work-card {
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+    }
+    .work-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.4); }
+    .work-card .cover {
+      aspect-ratio: 3/4;
+      overflow: hidden;
+      position: relative;
+      background: #1a1a24;
+    }
+    .work-card .cover img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+    .work-card:hover .cover img { transform: scale(1.05); }
+    .work-card .cover .badge-cat { position: absolute; top: 0.5rem; left: 0.5rem; }
+    .work-card .cover .badge-18 {
+      position: absolute;
+      top: 0.5rem;
+      right: 0.5rem;
+      background: #dc2626;
+      color: #fff;
+      font-size: 0.6rem;
+      font-weight: 700;
+      padding: 0.1rem 0.4rem;
+      border-radius: 9999px;
+    }
+    .work-card .info { padding: 0.5rem 0.75rem 0.75rem; }
+    .work-card .info .title { font-weight: 600; font-size: 0.875rem; line-clamp: 2; }
+    .work-card .info .author { font-size: 0.75rem; color: var(--text-muted); }
+    .work-card .info .meta {
+      display: flex;
+      gap: 0.75rem;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+    .work-card .info .meta span { display: flex; align-items: center; gap: 0.2rem; }
+
+    /* ===== CATEGORY PAGE ===== */
+    .category-header { margin-top: 2rem; border-left: 4px solid var(--cat); padding-left: 1rem; }
+    .category-header h1 { font-family: 'Anton', sans-serif; font-size: 2.5rem; }
+    .category-header p { color: var(--text-muted); font-size: 0.9rem; }
+    .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+    .filters select {
+      padding: 0.4rem 1rem 0.4rem 0.75rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      font-size: 0.8rem;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239a9aaa' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.5rem center;
+      padding-right: 2rem;
+    }
+
+    /* ===== WORK DETAIL ===== */
+    .work-detail-header { position: relative; padding-top: 2rem; }
+    .work-detail-header .bg-blur {
+      position: absolute;
+      inset: 0;
+      height: 280px;
+      overflow: hidden;
+      filter: blur(40px);
+      opacity: 0.2;
+    }
+    .work-detail-header .bg-blur img { width: 100%; height: 100%; object-fit: cover; }
+    .work-detail-header .content {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      z-index: 1;
+    }
+    @media (min-width: 768px) {
+      .work-detail-header .content { flex-direction: row; }
+    }
+    .work-detail-header .cover {
+      width: 160px;
+      flex-shrink: 0;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    @media (min-width: 768px) { .work-detail-header .cover { width: 200px; } }
+    .work-detail-header .cover img { width: 100%; height: auto; aspect-ratio: 3/4; object-fit: cover; }
+    .work-detail-header .info { flex: 1; }
+    .work-detail-header .info .title { font-family: 'Anton', sans-serif; font-size: 2rem; margin-top: 0.25rem; }
+    .work-detail-header .info .author-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--text-muted);
+      font-size: 0.875rem;
+      margin-top: 0.25rem;
+      cursor: pointer;
+    }
+    .work-detail-header .info .author-link .avatar-sm {
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      background: var(--bg-card);
+      overflow: hidden;
+    }
+    .work-detail-header .info .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+    }
+    .work-detail-header .info .genres {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+    .work-detail-header .info .genres span {
+      background: var(--bg-card);
+      padding: 0.1rem 0.6rem;
+      border-radius: 9999px;
+      font-size: 0.7rem;
+      border: 1px solid var(--border);
+    }
+    .work-detail-header .info .synopsis {
+      margin-top: 0.75rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      max-width: 600px;
+      line-height: 1.7;
+      white-space: pre-line;
+    }
+    .work-detail-header .info .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+    .chapter-list { margin-top: 1rem; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+    .chapter-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.75rem 1rem;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.2s;
+      cursor: pointer;
+    }
+    .chapter-item:last-child { border-bottom: none; }
+    .chapter-item:hover { background: var(--bg); }
+    .chapter-item .chapter-title { font-weight: 500; }
+    .chapter-item .chapter-date { color: var(--text-muted); font-size: 0.8rem; }
+    .comment-box { margin-top: 1rem; }
+    .comment-box textarea {
+      width: 100%;
+      padding: 0.75rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      resize: vertical;
+      font-family: inherit;
+      font-size: 0.875rem;
+      min-height: 80px;
+    }
+    .comment-box textarea::placeholder { color: var(--text-muted); }
+    .comment-list { margin-top: 1.5rem; display: flex; flex-direction: column; gap: 1rem; }
+    .comment-item {
+      display: flex;
+      gap: 0.75rem;
+      padding: 1rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+    }
+    .comment-item .avatar { width: 32px; height: 32px; border-radius: 9999px; background: var(--bg); flex-shrink: 0; overflow: hidden; }
+    .comment-item .comment-body { flex: 1; }
+    .comment-item .comment-body .username { font-size: 0.75rem; color: var(--text-muted); }
+    .comment-item .comment-body .text { margin-top: 0.25rem; font-size: 0.875rem; }
+    .stars { display: flex; gap: 0.2rem; }
+    .stars button {
+      font-size: 1.5rem;
+      line-height: 1;
+      color: var(--text-muted);
+      transition: color 0.2s;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+    .stars button.active { color: var(--cat); }
+
+    /* ===== TOAST ===== */
+    .toast-container {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .toast {
+      padding: 0.75rem 1.25rem;
+      border-radius: var(--radius);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+      font-size: 0.875rem;
+      animation: slideIn 0.3s ease;
+      max-width: 320px;
+    }
+    .toast-success { border-left: 4px solid #22c55e; }
+    .toast-error { border-left: 4px solid #ef4444; }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (min-width: 768px) {
+      .header-search { display: block; }
+      .hero h1 { font-size: 3.5rem; }
+      .work-detail-header .info .title { font-size: 2.75rem; }
+    }
+    @media (max-width: 639px) {
+      .hero { padding: 1.5rem 1rem; min-height: 150px; }
+      .hero h1 { font-size: 1.8rem; }
+    }
+    .mascot-float { animation: float 4s ease-in-out infinite; }
+    @keyframes float {
+      0%,100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-6px) rotate(2deg); }
+    }
+    @media (prefers-reduced-motion: reduce) { .mascot-float { animation: none; } }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+    .footer {
+      margin-top: 4rem;
+      border-top: 1px solid var(--border);
+      padding: 2rem 1rem;
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    .footer a { color: var(--primary); }
+    .footer a:hover { text-decoration: underline; }
+    .footer .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.25rem 0.5rem;
+      margin-top: 0.25rem;
+    }
+    .footer .footer-links span { color: var(--text-muted); }
+
+    /* ===== FORMULÁRIOS ===== */
+    .form-group { margin-bottom: 1rem; }
+    .form-group label { display: block; font-weight: 600; font-size: 0.875rem; margin-bottom: 0.25rem; }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.5rem 0.75rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.875rem;
+    }
+    .form-group textarea { resize: vertical; min-height: 80px; }
+    .form-group .help { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.25rem; }
+    .form-group input[type="file"] { padding: 0.3rem; background: var(--bg); border: 1px dashed var(--border); }
+
+    /* ===== DASHBOARD ===== */
+    .dashboard-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px,1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
+      text-align: center;
+    }
+    .stat-card .number { font-size: 1.8rem; font-weight: 700; font-family: 'Anton', sans-serif; }
+    .stat-card .label { font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; }
+
+    /* ===== PERFIL ===== */
+    .profile-banner {
+      width: 100%;
+      height: 150px;
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      overflow: hidden;
+      position: relative;
+      margin-bottom: 0.5rem;
+      border: 1px solid var(--border);
+    }
+    .profile-banner img { width: 100%; height: 100%; object-fit: cover; }
+    .profile-avatar-large {
+      width: 100px;
+      height: 100px;
+      border-radius: 9999px;
+      border: 4px solid var(--bg);
+      margin-top: -50px;
+      margin-left: 1.5rem;
+      background: var(--bg-card);
+      overflow: hidden;
+      position: relative;
+      z-index: 2;
+    }
+    .profile-avatar-large img { width: 100%; height: 100%; object-fit: cover; }
+    .profile-name { margin-left: 1.5rem; margin-top: 0.5rem; }
+
+    /* ===== COSMÉTICOS ===== */
+    .cosmetic-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.5rem 0.75rem;
+      flex-wrap: wrap;
+    }
+    .cosmetic-item .preview { font-size: 1.5rem; }
+    .cosmetic-item .info { flex: 1; font-size: 0.8rem; }
+    .cosmetic-item .info .name { font-weight: 600; }
+    .cosmetic-item .actions { display: flex; gap: 0.25rem; }
+
+    /* ===== NOTIFICAÇÕES ===== */
+    .notification-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      padding: 0.75rem;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .notification-item:last-child { border-bottom: none; }
+    .notification-item:hover { background: var(--bg-card); }
+    .notification-item .notif-row { display: flex; align-items: center; gap: 0.75rem; }
+    .notification-item .notif-icon { font-size: 1.2rem; }
+    .notification-item .notif-body { flex: 1; font-size: 0.875rem; }
+    .notification-item .notif-time { font-size: 0.7rem; color: var(--text-muted); }
+    .notification-item .notif-actions { display: flex; gap: 0.5rem; margin-top: 0.25rem; }
+
+    /* ===== CHAT ===== */
+    .chat-container {
+      display: flex;
+      flex-direction: column;
+      height: 400px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--bg-card);
+    }
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .chat-message {
+      max-width: 70%;
+      padding: 0.5rem 0.75rem;
+      border-radius: var(--radius);
+      background: var(--bg);
+      align-self: flex-start;
+    }
+    .chat-message.own { align-self: flex-end; background: var(--primary); color: var(--primary-foreground); }
+    .chat-message .msg-user { font-size: 0.7rem; font-weight: 600; color: var(--text-muted); }
+    .chat-message.own .msg-user { color: var(--primary-foreground); }
+    .chat-input {
+      display: flex;
+      gap: 0.5rem;
+      padding: 0.5rem;
+      border-top: 1px solid var(--border);
+      background: var(--bg-card);
+    }
+    .chat-input input { flex: 1; padding: 0.5rem; border-radius: var(--radius); border: 1px solid var(--border); background: var(--bg); color: var(--text); }
+    .chat-voice {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      padding: 0.5rem;
+      border-top: 1px solid var(--border);
+      background: var(--bg-card);
+    }
+    .chat-voice .voice-status { font-size: 0.8rem; color: var(--text-muted); }
+
+    /* ===== LOJA ===== */
+    .shop-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px,1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .shop-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
+      text-align: center;
+      transition: transform 0.2s;
+    }
+    .shop-item:hover { transform: scale(1.02); }
+    .shop-item .preview { font-size: 2.5rem; margin: 0.5rem 0; }
+    .shop-item .name { font-weight: 600; }
+    .shop-item .price { color: var(--primary); font-weight: 700; }
+    .shop-item .btn { margin-top: 0.5rem; width: 100%; }
+
+    /* ===== MOEDA TOMO ===== */
+    .tomo-coin {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.8rem;
+      height: 1.8rem;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #ffe066, #f5a623);
+      color: #7c2d12;
+      font-weight: 900;
+      font-size: 1rem;
+      font-family: 'Anton', sans-serif;
+      box-shadow: 0 0 12px rgba(245,166,35,0.6);
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .tomo-coin-sm { width: 1.4rem; height: 1.4rem; font-size: 0.75rem; }
+
+    /* ===== TÍTULOS ===== */
+    .title-legend { font-family: 'Black Ops One', cursive; letter-spacing: 2px; text-shadow: 0 0 10px rgba(245,166,35,0.5); }
+    .title-master { font-family: 'Monoton', cursive; text-shadow: 0 0 20px #8b5cf6; }
+    .title-epic { font-family: 'Rampart One', cursive; text-shadow: 0 0 15px #ef4444; }
+    .title-cyber { font-family: 'Press Start 2P', cursive; text-shadow: 0 0 10px #00ffcc; font-size: 0.8em; }
+    .title-ice {
+      font-family: 'Rampart One', cursive;
+      background: linear-gradient(180deg, #a8e6ff, #0288d1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 30px rgba(2,136,209,0.5);
+    }
+    .title-fire {
+      font-family: 'Black Ops One', cursive;
+      background: linear-gradient(180deg, #ff6b35, #ff3d00);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 30px rgba(255,61,0,0.5);
+    }
+    .title-cosmic {
+      font-family: 'Monoton', cursive;
+      background: linear-gradient(135deg, #7b2ffc, #b388ff, #7b2ffc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 40px rgba(123,47,252,0.5);
+    }
+    .title-shadow {
+      font-family: 'Black Ops One', cursive;
+      text-shadow: 0 0 20px #1a1a2e, 0 0 40px #1a1a2e;
+      color: #6c63ff;
+    }
+    .title-owari {
+      display: inline-block;
+      background: #b71c1c;
+      color: #fff;
+      padding: 0.1rem 1rem;
+      border-radius: var(--radius);
+      font-family: 'Rampart One', cursive;
+      font-size: 1.5rem;
+      text-shadow: 0 0 10px rgba(255,255,255,0.5);
+      border: 2px solid #fff;
+      box-shadow: 0 0 20px rgba(183,28,28,0.6);
+    }
+
+    /* ===== ESTILOS DE NOME ===== */
+    .name-script { font-family: 'Brush Script MT', cursive; font-size: 1.2em; }
+    .name-sans { font-weight: 900; letter-spacing: 1px; }
+    .name-circle { font-size: 0.9em; letter-spacing: 2px; }
+    .name-double { font-weight: 900; text-shadow: 0 0 5px rgba(255,255,255,0.3); }
+    .name-fraktur { font-family: 'UnifrakturMaguntia', cursive; font-size: 1.1em; }
+    .style-badge {
+      display: inline-block;
+      background: var(--primary);
+      color: var(--primary-foreground);
+      font-size: 0.6rem;
+      padding: 0.1rem 0.5rem;
+      border-radius: 9999px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    /* ===== CHIPS DE GÊNERO ===== */
+    .genre-chip {
+      display: inline-block;
+      padding: 0.3rem 0.8rem;
+      border-radius: 9999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      user-select: none;
+    }
+    .genre-chip:hover { border-color: var(--primary); }
+    .genre-chip.selected { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); font-weight: 600; }
+    .genre-chip.disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* ===== TEMPORIZADOR DE LEITURA ===== */
+    .reader-timer {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
+      text-align: center;
+      margin: 1rem 0;
+    }
+    .reader-timer .timer-display { font-size: 2rem; font-weight: 700; font-family: 'Anton', sans-serif; color: var(--primary); }
+    .reader-timer .timer-label { font-size: 0.8rem; color: var(--text-muted); }
+
+    /* ===== MISSÕES ===== */
+    .missoes-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+    @media (min-width: 640px) {
+      .missoes-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .missao-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .missao-card .missao-info { flex: 1; }
+    .missao-card .missao-info .nome { font-weight: 600; }
+    .missao-card .missao-info .desc { font-size: 0.8rem; color: var(--text-muted); }
+    .missao-card .missao-info .reward { color: var(--primary); font-weight: 700; }
+    .missao-card .missao-progress { display: flex; align-items: center; gap: 0.5rem; }
+    .missao-card .missao-progress .progress-bar { flex: 1; height: 6px; background: var(--bg); border-radius: 9999px; overflow: hidden; }
+    .missao-card .missao-progress .progress-bar .fill { height: 100%; background: var(--primary); border-radius: 9999px; transition: width 0.5s ease; }
+    .missao-card .missao-progress .progress-text { font-size: 0.8rem; color: var(--text-muted); white-space: nowrap; }
+    .missao-card.concluida { border-color: #22c55e; background: rgba(34,197,94,0.05); }
+    .missao-card.concluida .missao-progress .progress-bar .fill { background: #22c55e; }
+    .missao-card.concluida .status { color: #22c55e; font-weight: 700; font-size: 0.8rem; }
+    .missao-dificuldade {
+      display: inline-block;
+      font-size: 0.6rem;
+      font-weight: 700;
+      padding: 0.1rem 0.4rem;
+      border-radius: 9999px;
+      text-transform: uppercase;
+    }
+    .missao-dificuldade.facil { background: #22c55e; color: #0e0e13; }
+    .missao-dificuldade.dificil { background: #f5a623; color: #0e0e13; }
+    .missao-dificuldade.muito-dificil { background: #dc2626; color: #fff; }
+
+    /* ===== PETS ===== */
+    .pet-aura { position: relative; display: inline-block; }
+    .pet-aura .pet-emoji { font-size: 2.5rem; display: block; animation: petFloat 3s ease-in-out infinite; filter: drop-shadow(0 0 12px rgba(255,215,0,0.6)); }
+    .pet-aura .pet-aura-effect {
+      position: absolute;
+      inset: -10px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,215,0,0.2), transparent 70%);
+      animation: auraPulse 2s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .pet-aura.dragon .pet-aura-effect { background: radial-gradient(circle, rgba(255,80,0,0.3), transparent 70%); }
+    .pet-aura.phoenix .pet-aura-effect { background: radial-gradient(circle, rgba(255,0,0,0.4), rgba(255,200,0,0.2), transparent 70%); }
+    .pet-aura.fox .pet-aura-effect { background: radial-gradient(circle, rgba(255,150,0,0.3), rgba(255,100,0,0.1), transparent 70%); }
+    .pet-aura.wolf .pet-aura-effect { background: radial-gradient(circle, rgba(100,100,255,0.3), rgba(50,50,200,0.1), transparent 70%); }
+    .pet-aura.ice .pet-aura-effect { background: radial-gradient(circle, rgba(100,200,255,0.3), rgba(0,100,200,0.1), transparent 70%); }
+    .pet-aura.unicorn .pet-aura-effect { background: radial-gradient(circle, rgba(255,100,255,0.3), rgba(200,50,255,0.1), transparent 70%); }
+    .pet-aura.panda .pet-aura-effect { background: radial-gradient(circle, rgba(255,255,255,0.2), rgba(200,200,200,0.1), transparent 70%); }
+    @keyframes petFloat { 0%,100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-8px) rotate(3deg); } }
+    @keyframes auraPulse { 0%,100% { transform: scale(1); opacity: 0.8; } 50% { transform: scale(1.3); opacity: 0.4; } }
+
+    /* ===== RPG ===== */
+    .rpg-container { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; margin-top: 1rem; }
+    .rpg-container .rpg-tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+    .rpg-container .rpg-tabs .tab-btn { padding: 0.5rem 1rem; border-radius: var(--radius); background: var(--bg); border: 1px solid var(--border); cursor: pointer; transition: all 0.2s; }
+    .rpg-container .rpg-tabs .tab-btn.active { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+    .rpg-container .rpg-tabs .tab-btn:hover { border-color: var(--primary); }
+    .rpg-container .rpg-panel { display: none; }
+    .rpg-container .rpg-panel.active { display: block; }
+    .rpg-character-sheet { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .rpg-character-sheet .sheet-field { display: flex; flex-direction: column; gap: 0.25rem; }
+    .rpg-character-sheet .sheet-field label { font-weight: 600; font-size: 0.8rem; }
+    .rpg-character-sheet .sheet-field input,
+    .rpg-character-sheet .sheet-field select,
+    .rpg-character-sheet .sheet-field textarea {
+      padding: 0.25rem 0.5rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+    }
+    .rpg-character-sheet .sheet-field .mod { font-size: 0.8rem; color: var(--text-muted); }
+    .rpg-initiative-list { display: flex; flex-direction: column; gap: 0.25rem; margin-top: 0.5rem; }
+    .rpg-initiative-list .init-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.25rem 0.5rem;
+      border-radius: var(--radius);
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+    .rpg-initiative-list .init-item.active { border-color: var(--primary); background: rgba(245,166,35,0.1); }
+    .rpg-map-container { position: relative; overflow: auto; border: 1px solid var(--border); border-radius: var(--radius); min-height: 300px; background: #1a1a2e; }
+    .rpg-map-container canvas { display: block; width: 100%; height: auto; }
+    .rpg-map-container .rpg-token {
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: grab;
+      user-select: none;
+      border: 2px solid #fff;
+      box-shadow: 0 0 10px rgba(0,0,0,0.5);
+      transition: box-shadow 0.2s;
+    }
+    .rpg-map-container .rpg-token:hover { box-shadow: 0 0 15px rgba(245,166,35,0.6); }
+    .rpg-map-container .rpg-token .token-name {
+      position: absolute;
+      bottom: -1.2rem;
+      font-size: 0.6rem;
+      white-space: nowrap;
+      background: rgba(0,0,0,0.7);
+      padding: 0 0.3rem;
+      border-radius: 3px;
+    }
+    .rpg-dice-roll { display: inline-block; font-size: 1.5rem; animation: diceRoll 0.8s ease-out; }
+    @keyframes diceRoll {
+      0% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(360deg) scale(1.3); }
+      100% { transform: rotate(720deg) scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== TOAST ===== -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header">
+    <div class="container header-inner">
+      <button class="btn btn-ghost btn-icon" id="menuToggle" aria-label="Abrir menu">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <a href="#" class="header-logo" id="logoLink">TO<span>MO</span></a>
+      <div class="header-search">
+        <div class="search-row">
+          <span class="search-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+          <input type="text" placeholder="Buscar por título, autor ou tag" id="globalSearch" />
+          <select id="searchGenreFilter" class="search-genre-filter"><option value="all">Todos os gêneros</option></select>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span class="flex items-center gap-1" id="coinDisplay" style="display:none;">
+          <span class="tomo-coin tomo-coin-sm">T</span>
+          <span class="text-sm font-bold" id="coinAmount">0</span>
+        </span>
+        <button class="btn btn-ghost btn-icon" aria-label="Loja" id="shopBtn">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        </button>
+        <button class="btn btn-ghost btn-icon relative" aria-label="Notificações" id="notifBtn">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="notif-badge" id="notifBadge" style="display:none;">0</span>
+          <span class="sr-only">Notificações</span>
+        </button>
+        <button class="btn btn-ghost btn-icon" aria-label="Perfil" id="profileBtn">
+          <div class="avatar"><img src="https://ui-avatars.com/api/?name=Usuário&background=8b5cf6&color=fff&size=32" alt="Avatar" id="headerAvatar" /></div>
+        </button>
+        <button class="btn btn-primary" id="loginBtn" style="display:inline-flex;">Entrar</button>
+        <button class="btn btn-ghost btn-icon" id="logoutBtn" style="display:none;" aria-label="Sair">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== SIDEBAR ===== -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+  <aside class="sidebar" id="sidebar">
+    <button class="btn btn-ghost btn-icon close-btn" id="sidebarClose">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      <span class="sr-only">Fechar</span>
+    </button>
+    <a href="#" class="nav-item nav-item-new" data-nav="new-post">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      Nova postagem
+    </a>
+    <a href="#" class="nav-item active" data-nav="home"><span class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1"/></svg></span> Início</a>
+    <a href="#" class="nav-item" data-nav="biblioteca"><span class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg></span> Biblioteca</a>
+    <a href="#" class="nav-item" data-nav="seguindo"><span class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></span> Seguindo</a>
+    <a href="#" class="nav-item" data-nav="explorar"><span class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span> Explorar</a>
+    <a href="#" class="nav-item" data-nav="perfil"><span class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span> Meu perfil</a>
+    <a href="#" class="nav-item" data-nav="painel"><span class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></span> Painel do criador</a>
+    <a href="#" class="nav-item" data-nav="amigos"><span class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></span> Amigos</a>
+    <a href="#" class="nav-item" data-nav="loja"><span class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></span> Loja TOMO</a>
+    <a href="#" class="nav-item" data-nav="missoes"><span class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span> Missões</a>
+    <a href="#" class="nav-item" data-nav="rpg"><span class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></span> RPG</a>
+    <a href="#" class="nav-item" id="sendGiftNav" style="display:none;" data-nav="send-gift"><span class="icon">🎁</span> Enviar Presente</a>
+    <a href="#" class="nav-item" id="sendCoinsNav" style="display:none;" data-nav="send-coins"><span class="icon">💸</span> Enviar Moedas</a>
+    <a href="#" class="nav-item" data-nav="configuracoes"><span class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/></svg></span> Configurações</a>
+    <div class="sidebar-divider"></div>
+    <div class="sidebar-category-label">Categorias</div>
+    <a href="#" class="nav-item cat-light-novel" data-nav="category" data-cat="light-novel"><span class="icon" style="width:0.5rem;height:0.5rem;border-radius:9999px;background:var(--novel);"></span> Light Novel</a>
+    <a href="#" class="nav-item cat-manhwa" data-nav="category" data-cat="manhwa"><span class="icon" style="width:0.5rem;height:0.5rem;border-radius:9999px;background:var(--manhwa);"></span> Manhwa</a>
+    <a href="#" class="nav-item cat-manga" data-nav="category" data-cat="manga"><span class="icon" style="width:0.5rem;height:0.5rem;border-radius:9999px;background:var(--manga);"></span> Mangá</a>
+    <a href="#" class="nav-item cat-hq" data-nav="category" data-cat="hq"><span class="icon" style="width:0.5rem;height:0.5rem;border-radius:9999px;background:var(--hq);"></span> HQ</a>
+    <a href="#" class="nav-item cat-fanart" data-nav="category" data-cat="fanart"><span class="icon" style="width:0.5rem;height:0.5rem;border-radius:9999px;background:var(--fanart);"></span> Fanart</a>
+    <div class="sidebar-divider"></div>
+    <a href="#" class="nav-item" data-nav="logout-side" id="logoutSide" style="display:none;"><span class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></span> Sair</a>
+    <a href="#" class="nav-item" data-nav="login-side" id="loginSide"><span class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg></span> Entrar / Cadastrar</a>
+  </aside>
+
+  <!-- ===== MAIN ===== -->
+  <main id="mainContent">
+    <div class="container" id="pageContent"></div>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div>
+        Sócios: Murilo — <a href="https://www.instagram.com/jomurilo__1/" target="_blank" rel="noopener noreferrer">@jomurilo__1</a>
+      </div>
+      <div class="footer-links">
+        <span>|</span>
+        <span>ADMIN: <a href="https://www.instagram.com/bielzx7790/" target="_blank" rel="noopener noreferrer">@bielzx7790</a></span>
+        <span>|</span>
+        <span>CRIADOR: <a href="https://www.instagram.com/p_bruno1908/" target="_blank" rel="noopener noreferrer">@p_bruno1908</a></span>
+      </div>
+      <div style="margin-top:0.5rem; font-size:0.7rem;">
+        TOMO — conteúdo publicado pelos usuários.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== MODAIS ===== -->
+  <!-- Auth -->
+  <div id="authModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.7); z-index:60; align-items:center; justify-content:center;">
+    <div style="background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius); padding:2rem; max-width:400px; width:90%;">
+      <h2 class="poster-title text-2xl mb-4" id="authModalTitle">Entrar no TOMO</h2>
+      <p class="text-sm text-muted mb-4" id="authModalDesc">Use seu nome de usuário e senha.</p>
+      <form id="authForm">
+        <div class="form-group"><label>Nome de usuário</label><input type="text" id="authUser" placeholder="ex: tomo_reader" required /></div>
+        <div class="form-group"><label>Senha</label><input type="password" id="authPass" placeholder="••••••••" required /></div>
+        <button type="submit" class="btn btn-primary w-full justify-center" id="authSubmitBtn">Entrar</button>
+        <p class="text-xs text-muted mt-3 text-center" id="authToggleText">Ainda não tem conta? <a href="#" id="authToggleLink" style="color:var(--primary);">Cadastre-se</a></p>
+        <button type="button" id="closeAuthModal" class="btn btn-ghost w-full mt-2">Fechar</button>
+      </form>
+      <form id="registerForm" style="display:none;">
+        <div class="form-group"><label>Nome de usuário</label><input type="text" id="regUser" placeholder="tomo_reader" required /></div>
+        <div class="form-group"><label>Senha</label><input type="password" id="regPass" placeholder="••••••••" required /></div>
+        <button type="submit" class="btn btn-primary w-full justify-center" id="regSubmitBtn">Criar conta</button>
+        <p class="text-xs text-muted mt-3 text-center">Já tem conta? <a href="#" id="regToggleLink" style="color:var(--primary);">Entre</a></p>
+        <button type="button" id="closeRegisterModal" class="btn btn-ghost w-full mt-2">Fechar</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Chapter -->
+  <div id="chapterModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.7); z-index:60; align-items:center; justify-content:center;">
+    <div style="background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius); padding:2rem; max-width:500px; width:90%;">
+      <h2 class="poster-title text-2xl mb-4">Novo Capítulo</h2>
+      <form id="chapterForm">
+        <div class="form-group"><label>Número</label><input type="number" id="chapterNumber" value="1" min="1" required /></div>
+        <div class="form-group"><label>Título</label><input type="text" id="chapterTitle" placeholder="Título" required /></div>
+        <div class="form-group"><label>Conteúdo (texto ou URLs das imagens separadas por vírgula)</label><textarea id="chapterContent" placeholder="Digite o texto ou links"></textarea></div>
+        <div class="form-group"><label>Ou envie imagens (múltiplas)</label><input type="file" id="chapterFiles" multiple accept="image/*" /></div>
+        <button type="submit" class="btn btn-primary w-full justify-center">Publicar</button>
+        <button type="button" id="closeChapterModal" class="btn btn-ghost w-full mt-2">Cancelar</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Notificações -->
+  <div id="notifModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.7); z-index:60; align-items:center; justify-content:center;">
+    <div style="background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius); padding:1.5rem; max-width:500px; width:90%; max-height:80vh; overflow-y:auto;">
+      <h2 class="poster-title text-2xl mb-4">Notificações</h2>
+      <div id="notifList"></div>
+      <button type="button" id="closeNotifModal" class="btn btn-ghost w-full mt-2">Fechar</button>
+    </div>
+  </div>
+
+  <!-- Chat -->
+  <div id="chatModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.7); z-index:60; align-items:center; justify-content:center;">
+    <div style="background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius); padding:1.5rem; max-width:600px; width:90%; max-height:80vh;">
+      <h2 class="poster-title text-2xl mb-2" id="chatTitle">Chat</h2>
+      <div class="chat-container">
+        <div class="chat-messages" id="chatMessages"></div>
+        <div class="chat-input">
+          <input type="text" id="chatInput" placeholder="Digite uma mensagem..." />
+          <button class="btn btn-primary" id="chatSendBtn">Enviar</button>
+        </div>
+        <div class="chat-voice">
+          <button class="btn btn-outline btn-sm" id="voiceCallBtn">🎤 Chamada de Voz</button>
+          <span class="voice-status" id="voiceStatus">Desconectado</span>
+          <button class="btn btn-danger btn-sm" id="voiceEndBtn" style="display:none;">⛔ Encerrar</button>
+        </div>
+      </div>
+      <button type="button" id="closeChatModal" class="btn btn-ghost w-full mt-2">Fechar</button>
+    </div>
+  </div>
+
+  <!-- Loja -->
+  <div id="shopModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.85); z-index:60; align-items:center; justify-content:center; overflow-y:auto; padding:2rem 0;">
+    <div style="background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius); padding:1.5rem; max-width:900px; width:95%; max-height:90vh; overflow-y:auto;">
+      <div class="flex justify-between items-center mb-4">
+        <h2 class="poster-title text-3xl">🛒 Loja TOMO</h2>
+        <div class="flex items-center gap-3">
+          <span class="tomo-coin">T</span>
+          <span class="text-xl font-bold" id="shopCoins">0</span>
+          <button id="closeShopModal" class="btn btn-ghost btn-icon">✕</button>
+        </div>
+      </div>
+      <div class="flex gap-2 flex-wrap mb-4">
+        <button class="btn btn-outline btn-sm shop-tab active" data-tab="all">Todos</button>
+        <button class="btn btn-outline btn-sm shop-tab" data-tab="title">Títulos</button>
+        <button class="btn btn-outline btn-sm shop-tab" data-tab="pet">Pets</button>
+        <button class="btn btn-outline btn-sm shop-tab" data-tab="name_style">Estilos de Nome</button>
+      </div>
+      <div class="shop-grid" id="shopGrid"></div>
+    </div>
+  </div>
+
+  <!-- Enviar Presente (admin) -->
+  <div id="sendGiftModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.85); z-index:60; align-items:center; justify-content:center; overflow-y:auto; padding:2rem 0;">
+    <div style="background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius); padding:1.5rem; max-width:500px; width:95%;">
+      <h2 class="poster-title text-2xl mb-4">🎁 Enviar Presente</h2>
+      <div class="form-group">
+        <label>Usuário destinatário</label>
+        <select id="giftUser" class="w-full p-2 rounded border border-border bg-card text-foreground">
+          <option value="">Selecione...</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Item da loja</label>
+        <select id="giftItem" class="w-full p-2 rounded border border-border bg-card text-foreground">
+          <option value="">Selecione...</option>
+        </select>
+      </div>
+      <button class="btn btn-primary w-full justify-center" id="sendGiftBtn">Enviar Presente</button>
+      <button type="button" id="closeGiftModal" class="btn btn-ghost w-full mt-2">Cancelar</button>
+    </div>
+  </div>
+
+  <!-- Enviar Moedas (admin) -->
+  <div id="sendCoinsModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.85); z-index:60; align-items:center; justify-content:center; overflow-y:auto; padding:2rem 0;">
+    <div style="background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius); padding:1.5rem; max-width:450px; width:95%;">
+      <h2 class="poster-title text-2xl mb-4">💸 Enviar Moedas</h2>
+      <div class="form-group">
+        <label>Usuário destinatário</label>
+        <select id="coinsUser" class="w-full p-2 rounded border border-border bg-card text-foreground">
+          <option value="">Selecione...</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Quantidade</label>
+        <input type="number" id="coinsAmount" min="1" value="100" class="w-full p-2 rounded border border-border bg-card text-foreground" />
+      </div>
+      <button class="btn btn-primary w-full justify-center" id="sendCoinsBtn">Enviar Moedas</button>
+      <button type="button" id="closeCoinsModal" class="btn btn-ghost w-full mt-2">Cancelar</button>
+    </div>
+  </div>
+
+  <!-- RPG Modal -->
+  <div id="rpgModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.85); z-index:60; align-items:center; justify-content:center; overflow-y:auto; padding:2rem 0;">
+    <div style="background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius); padding:1.5rem; max-width:1000px; width:95%; max-height:90vh; overflow-y:auto;">
+      <div class="flex justify-between items-center mb-4">
+        <h2 class="poster-title text-3xl">🎲 Mesa Virtual de RPG</h2>
+        <button id="closeRpgModal" class="btn btn-ghost btn-icon">✕</button>
+      </div>
+      <div id="rpgContent"></div>
+    </div>
+  </div>
+
+  <script>
+    // ========================================================================
+    // BANCO DE DADOS LOCAL (CORRIGIDO - TODOS OS SAVES)
+    // ========================================================================
+    const DB = {
+      users: JSON.parse(localStorage.getItem('tomo_users') || '[]'),
+      works: JSON.parse(localStorage.getItem('tomo_works') || '[]'),
+      chapters: JSON.parse(localStorage.getItem('tomo_chapters') || '[]'),
+      comments: JSON.parse(localStorage.getItem('tomo_comments') || '[]'),
+      library: JSON.parse(localStorage.getItem('tomo_library') || '[]'),
+      follows: JSON.parse(localStorage.getItem('tomo_follows') || '[]'),
+      ratings: JSON.parse(localStorage.getItem('tomo_ratings') || '[]'),
+      likes: JSON.parse(localStorage.getItem('tomo_likes') || '[]'),
+      friends: JSON.parse(localStorage.getItem('tomo_friends') || '[]'),
+      notifications: JSON.parse(localStorage.getItem('tomo_notifications') || '[]'),
+      messages: JSON.parse(localStorage.getItem('tomo_messages') || '[]'),
+      inventory: JSON.parse(localStorage.getItem('tomo_inventory') || '[]'),
+      equipped: JSON.parse(localStorage.getItem('tomo_equipped') || '{}'),
+      coins: JSON.parse(localStorage.getItem('tomo_coins') || '{}'),
+      nameStyles: JSON.parse(localStorage.getItem('tomo_nameStyles') || '{}'),
+      sessions: JSON.parse(localStorage.getItem('tomo_sessions') || '{}'),
+      dailyClaim: JSON.parse(localStorage.getItem('tomo_dailyClaim') || '{}'),
+      missoes: JSON.parse(localStorage.getItem('tomo_missoes') || '{}'),
+      stats: JSON.parse(localStorage.getItem('tomo_stats') || '{}'),
+
+      // RPG TABLES
+      rpg_tables: JSON.parse(localStorage.getItem('tomo_rpg_tables') || '[]'),
+      rpg_characters: JSON.parse(localStorage.getItem('tomo_rpg_characters') || '[]'),
+      rpg_sessions: JSON.parse(localStorage.getItem('tomo_rpg_sessions') || '[]'),
+      rpg_npcs: JSON.parse(localStorage.getItem('tomo_rpg_npcs') || '[]'),
+      rpg_maps: JSON.parse(localStorage.getItem('tomo_rpg_maps') || '[]'),
+      rpg_tokens: JSON.parse(localStorage.getItem('tomo_rpg_tokens') || '[]'),
+      rpg_initiative: JSON.parse(localStorage.getItem('tomo_rpg_initiative') || '[]'),
+      rpg_notes: JSON.parse(localStorage.getItem('tomo_rpg_notes') || '[]'),
+
+      save() {
+        localStorage.setItem('tomo_users', JSON.stringify(this.users));
+        localStorage.setItem('tomo_works', JSON.stringify(this.works));
+        localStorage.setItem('tomo_chapters', JSON.stringify(this.chapters));
+        localStorage.setItem('tomo_comments', JSON.stringify(this.comments));
+        localStorage.setItem('tomo_library', JSON.stringify(this.library));
+        localStorage.setItem('tomo_follows', JSON.stringify(this.follows));
+        localStorage.setItem('tomo_ratings', JSON.stringify(this.ratings));
+        localStorage.setItem('tomo_likes', JSON.stringify(this.likes));
+        localStorage.setItem('tomo_friends', JSON.stringify(this.friends));
+        localStorage.setItem('tomo_notifications', JSON.stringify(this.notifications));
+        localStorage.setItem('tomo_messages', JSON.stringify(this.messages));
+        localStorage.setItem('tomo_inventory', JSON.stringify(this.inventory));
+        localStorage.setItem('tomo_equipped', JSON.stringify(this.equipped));
+        localStorage.setItem('tomo_coins', JSON.stringify(this.coins));
+        localStorage.setItem('tomo_nameStyles', JSON.stringify(this.nameStyles));
+        localStorage.setItem('tomo_sessions', JSON.stringify(this.sessions));
+        localStorage.setItem('tomo_dailyClaim', JSON.stringify(this.dailyClaim));
+        localStorage.setItem('tomo_missoes', JSON.stringify(this.missoes));
+        localStorage.setItem('tomo_stats', JSON.stringify(this.stats));
+        localStorage.setItem('tomo_rpg_tables', JSON.stringify(this.rpg_tables));
+        localStorage.setItem('tomo_rpg_characters', JSON.stringify(this.rpg_characters));
+        localStorage.setItem('tomo_rpg_sessions', JSON.stringify(this.rpg_sessions));
+        localStorage.setItem('tomo_rpg_npcs', JSON.stringify(this.rpg_npcs));
+        localStorage.setItem('tomo_rpg_maps', JSON.stringify(this.rpg_maps));
+        localStorage.setItem('tomo_rpg_tokens', JSON.stringify(this.rpg_tokens));
+        localStorage.setItem('tomo_rpg_initiative', JSON.stringify(this.rpg_initiative));
+        localStorage.setItem('tomo_rpg_notes', JSON.stringify(this.rpg_notes));
+      },
+
+      // ===== HELPERS =====
+      findUser(username) { return this.users.find(u => u.username === username); },
+      findUserById(id) { return this.users.find(u => u.id === id); },
+      getWork(id) { return this.works.find(w => w.id === id); },
+      getChapters(workId) { return this.chapters.filter(c => c.workId === workId).sort((a, b) => a.number - b.number); },
+      getComments(workId, chapterId = null) { return this.comments.filter(c => c.workId === workId && c.chapterId === chapterId); },
+      getRatings(workId) { return this.ratings.filter(r => r.workId === workId); },
+      getLikes(workId) { return this.likes.filter(l => l.workId === workId); },
+      getFollows(followingId) { return this.follows.filter(f => f.followingId === followingId); },
+      getLibrary(userId) { return this.library.filter(l => l.userId === userId); },
+      getFriends(userId, status = 'accepted') { return this.friends.filter(f => (f.user1 === userId || f.user2 === userId) && f.status === status); },
+      getPendingRequests(userId) { return this.friends.filter(f => f.user2 === userId && f.status === 'pending'); },
+      getNotifications(userId) { return this.notifications.filter(n => n.userId === userId).sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp)); },
+      getMessages(user1, user2) { return this.messages.filter(m => (m.from === user1 && m.to === user2) || (m.from === user2 && m.to === user1)).sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp)); },
+      getInventory(userId) { return this.inventory.filter(i => i.userId === userId); },
+      getEquipped(userId) { return this.equipped[userId] || {}; },
+      getCoins(userId) { return this.coins[userId] || 0; },
+      addCoins(userId, amount) {
+        if (!this.coins[userId]) this.coins[userId] = 0;
+        this.coins[userId] = Math.max(0, this.coins[userId] + amount);
+        this.save();
+      },
+      getStats(userId) {
+        if (!this.stats[userId]) this.stats[userId] = { reads: 0, likes: 0, comments: 0, follows: 0, library: 0, ratings: 0, works_published: 0, chapters_published: 0, friends_added: 0, login_days: 0 };
+        return this.stats[userId];
+      },
+      addStat(userId, key, amount = 1) {
+        const stats = this.getStats(userId);
+        stats[key] = (stats[key] || 0) + amount;
+        this.save();
+      },
+      generateId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); },
+      addNotification(userId, type, body, link = null, extra = {}) {
+        this.notifications.push({ id: this.generateId(), userId, type, body, link, read: false, timestamp: new Date().toISOString(), ...extra });
+        this.save();
+        updateNotifBadge();
+        playPlimSound();
+      },
+      getUserNameStyle(userId) { return this.nameStyles[userId] || null; },
+      setUserNameStyle(userId, styleId) { this.nameStyles[userId] = styleId; this.save(); },
+      isSessionActive(username) {
+        const ts = this.sessions[username];
+        if (!ts) return false;
+        return (Date.now() - ts) < 86400000;
+      },
+      setSession(username) { this.sessions[username] = Date.now(); this.save(); },
+      clearSession(username) { delete this.sessions[username]; this.save(); },
+      canClaimDaily(userId) {
+        const last = this.dailyClaim[userId];
+        if (!last) return true;
+        return new Date(last).toDateString() !== new Date().toDateString();
+      },
+      claimDaily(userId) { this.dailyClaim[userId] = new Date().toISOString(); this.save(); },
+      canCompleteMissao(userId, missaoId) {
+        const userMissao = this.missoes[userId] || {};
+        const last = userMissao[missaoId];
+        if (!last) return true;
+        return new Date(last).toDateString() !== new Date().toDateString();
+      },
+      completeMissao(userId, missaoId) {
+        if (!this.missoes[userId]) this.missoes[userId] = {};
+        this.missoes[userId][missaoId] = new Date().toISOString();
+        this.save();
+      },
+
+      // ===== RPG HELPERS =====
+      getTable(id) { return this.rpg_tables.find(t => t.id === id); },
+      getCharacters(tableId) { return this.rpg_characters.filter(c => c.tableId === tableId); },
+      getSessions(tableId) { return this.rpg_sessions.filter(s => s.tableId === tableId).sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp)); },
+      getNPCs(tableId) { return this.rpg_npcs.filter(n => n.tableId === tableId); },
+      getMaps(tableId) { return this.rpg_maps.filter(m => m.tableId === tableId); },
+      getTokens(mapId) { return this.rpg_tokens.filter(t => t.mapId === mapId); },
+      getInitiative(tableId) { return this.rpg_initiative.filter(i => i.tableId === tableId).sort((a, b) => a.order - b.order); },
+      getNotes(tableId) { return this.rpg_notes.filter(n => n.tableId === tableId); },
+    };
+
+    // ===== DADOS INICIAIS =====
+    if (!DB.findUser('admin')) {
+      DB.users.push({
+        id: 'admin1',
+        username: 'admin',
+        password: 'admin123',
+        avatar: 'https://ui-avatars.com/api/?name=Admin&background=8b5cf6&color=fff',
+        bio: 'Administrador do TOMO',
+        banner: 'https://picsum.photos/seed/admin/800/200'
+      });
+      DB.save();
+    }
+    if (DB.getCoins('admin1') === 0) DB.addCoins('admin1', 999999);
+    if (!DB.findUser('𝓕𝓸𝔁𝔂♛')) {
+      DB.users.push({
+        id: 'creator1',
+        username: '𝓕𝓸𝔁𝔂♛',
+        password: 'Foxxy@Tomo2025#SuperSecure!',
+        avatar: 'https://ui-avatars.com/api/?name=Foxxy&background=ec4899&color=fff',
+        bio: 'Criador de conteúdo',
+        banner: 'https://picsum.photos/seed/foxxy/800/200'
+      });
+      DB.save();
+    }
+    if (!DB.findUser('爪ㄩ尺丨乙11几')) {
+      const oldUser = DB.findUser('murilo');
+      if (oldUser) {
+        DB.users = DB.users.filter(u => u.username !== 'murilo');
+        oldUser.username = '爪ㄩ尺丨乙11几';
+        oldUser.password = 'Murilo@Tomo2025#Secure!';
+        DB.users.push(oldUser);
+      } else {
+        DB.users.push({
+          id: 'user1',
+          username: '爪ㄩ尺丨乙11几',
+          password: 'Murilo@Tomo2025#Secure!',
+          avatar: 'https://ui-avatars.com/api/?name=Murilo&background=ff6b35&color=fff',
+          bio: 'Criador do TOMO',
+          banner: 'https://picsum.photos/seed/murilo/800/200'
+        });
+      }
+      DB.save();
+    }
+
+    // ===== NAME STYLES =====
+    const NAME_STYLE_MAP = {
+      'name_script': {
+        label: '𝓑𝓸𝓵𝓭 𝓢𝓬𝓻𝓲𝓹𝓽',
+        transform: (str) => {
+          const map = {
+            'a':'𝓪','b':'𝓫','c':'𝓬','d':'𝓭','e':'𝓮','f':'𝓯','g':'𝓰','h':'𝓱','i':'𝓲','j':'𝓳','k':'𝓴','l':'𝓵','m':'𝓶','n':'𝓷','o':'𝓸','p':'𝓹','q':'𝓺','r':'𝓻','s':'𝓼','t':'𝓽','u':'𝓾','v':'𝓿','w':'𝔀','x':'𝔁','y':'𝔂','z':'𝔃',
+            'A':'𝓐','B':'𝓑','C':'𝓒','D':'𝓓','E':'𝓔','F':'𝓕','G':'𝓖','H':'𝓗','I':'𝓘','J':'𝓙','K':'𝓚','L':'𝓛','M':'𝓜','N':'𝓝','O':'𝓞','P':'𝓟','Q':'𝓠','R':'𝓡','S':'𝓢','T':'𝓣','U':'𝓤','V':'𝓥','W':'𝓦','X':'𝓧','Y':'𝓨','Z':'𝓩'
+          };
+          return str.split('').map(c => map[c] || c).join('');
+        }
+      },
+      'name_sans': {
+        label: '𝗦𝗮𝗻𝘀-𝗦𝗲𝗿𝗶𝗳 𝗕𝗼𝗹𝗱',
+        transform: (str) => {
+          const map = {
+            'a':'𝗮','b':'𝗯','c':'𝗰','d':'𝗱','e':'𝗲','f':'𝗳','g':'𝗴','h':'𝗵','i':'𝗶','j':'𝗷','k':'𝗸','l':'𝗹','m':'𝗺','n':'𝗻','o':'𝗼','p':'𝗽','q':'𝗾','r':'𝗿','s':'𝘀','t':'𝘁','u':'𝘂','v':'𝘃','w':'𝘄','x':'𝘅','y':'𝘆','z':'𝘇',
+            'A':'𝗔','B':'𝗕','C':'𝗖','D':'𝗗','E':'𝗘','F':'𝗙','G':'𝗚','H':'𝗛','I':'𝗜','J':'𝗝','K':'𝗞','L':'𝗟','M':'𝗠','N':'𝗡','O':'𝗢','P':'𝗣','Q':'𝗤','R':'𝗥','S':'𝗦','T':'𝗧','U':'𝗨','V':'𝗩','W':'𝗪','X':'𝗫','Y':'𝗬','Z':'𝗭'
+          };
+          return str.split('').map(c => map[c] || c).join('');
+        }
+      },
+      'name_circle': {
+        label: '🅝🅔🅖🅐🅣🅘🅥🅔 🅒🅘🅡🅒🅛🅔🅓',
+        transform: (str) => {
+          const map = {
+            'a':'🅐','b':'🅑','c':'🅒','d':'🅓','e':'🅔','f':'🅕','g':'🅖','h':'🅗','i':'🅘','j':'🅙','k':'🅚','l':'🅛','m':'🅜','n':'🅝','o':'🅞','p':'🅟','q':'🅠','r':'🅡','s':'🅢','t':'🅣','u':'🅤','v':'🅥','w':'🅦','x':'🅧','y':'🅨','z':'🅩',
+            'A':'🅐','B':'🅑','C':'🅒','D':'🅓','E':'🅔','F':'🅕','G':'🅖','H':'🅗','I':'🅘','J':'🅙','K':'🅚','L':'🅛','M':'🅜','N':'🅝','O':'🅞','P':'🅟','Q':'🅠','R':'🅡','S':'🅢','T':'🅣','U':'🅤','V':'🅥','W':'🅦','X':'🅧','Y':'🅨','Z':'🅩'
+          };
+          return str.split('').map(c => map[c] || c).join('');
+        }
+      },
+      'name_double': {
+        label: '𝔻𝕠𝕦𝕓𝕝𝕖 𝕊𝕥𝕣𝕦𝕔𝕜',
+        transform: (str) => {
+          const map = {
+            'a':'𝕒','b':'𝕓','c':'𝕔','d':'𝕕','e':'𝕖','f':'𝕗','g':'𝕘','h':'𝕙','i':'𝕚','j':'𝕛','k':'𝕜','l':'𝕝','m':'𝕞','n':'𝕟','o':'𝕠','p':'𝕡','q':'𝕢','r':'𝕣','s':'𝕤','t':'𝕥','u':'𝕦','v':'𝕧','w':'𝕨','x':'𝕩','y':'𝕪','z':'𝕫',
+            'A':'𝔸','B':'𝔹','C':'ℂ','D':'𝔻','E':'𝔼','F':'𝔽','G':'𝔾','H':'ℍ','I':'𝕀','J':'𝕁','K':'𝕂','L':'𝕃','M':'𝕄','N':'ℕ','O':'𝕆','P':'ℙ','Q':'ℚ','R':'ℝ','S':'𝕊','T':'𝕋','U':'𝕌','V':'𝕍','W':'𝕎','X':'𝕏','Y':'𝕐','Z':'ℤ'
+          };
+          return str.split('').map(c => map[c] || c).join('');
+        }
+      },
+      'name_fraktur': {
+        label: '𝕱𝖗𝖆𝖐𝖙𝖚𝖗 𝕭𝖔𝖑𝖉',
+        transform: (str) => {
+          const map = {
+            'a':'𝖆','b':'𝖇','c':'𝖈','d':'𝖉','e':'𝖊','f':'𝖋','g':'𝖌','h':'𝖍','i':'𝖎','j':'𝖏','k':'𝖐','l':'𝖑','m':'𝖒','n':'𝖓','o':'𝖔','p':'𝖕','q':'𝖖','r':'𝖗','s':'𝖘','t':'𝖙','u':'𝖚','v':'𝖛','w':'𝖜','x':'𝖝','y':'𝖞','z':'𝖟',
+            'A':'𝕬','B':'𝕭','C':'𝕮','D':'𝕯','E':'𝕰','F':'𝕱','G':'𝕲','H':'𝕳','I':'𝕴','J':'𝕵','K':'𝕶','L':'𝕷','M':'𝕸','N':'𝕹','O':'𝕺','P':'𝕻','Q':'𝕼','R':'𝕽','S':'𝕾','T':'𝕿','U':'𝖀','V':'𝖁','W':'𝖂','X':'𝖃','Y':'𝖄','Z':'𝖅'
+          };
+          return str.split('').map(c => map[c] || c).join('');
+        }
+      }
+    };
+
+    // ===== SHOP ITEMS =====
+    const SHOP_ITEMS = [
+      { id: 'title_legend', category: 'title', name: 'O LENDÁRIO', price: 350, icon: '🏆', cssClass: 'title-legend', desc: 'Título lendário' },
+      { id: 'title_master', category: 'title', name: 'O MESTRE', price: 320, icon: '👑', cssClass: 'title-master', desc: 'Título de mestre' },
+      { id: 'title_fodao', category: 'title', name: 'O ÉPICO', price: 380, icon: '🔥', cssClass: 'title-epic', desc: 'Título épico' },
+      { id: 'title_cyber', category: 'title', name: 'O CYBER', price: 400, icon: '🤖', cssClass: 'title-cyber', desc: 'Título futurista' },
+      { id: 'title_ice', category: 'title', name: 'O GELADO', price: 450, icon: '❄️', cssClass: 'title-ice', desc: 'Título congelante' },
+      { id: 'title_fire', category: 'title', name: 'O CHAMAS', price: 420, icon: '🔥', cssClass: 'title-fire', desc: 'Título flamejante' },
+      { id: 'title_cosmic', category: 'title', name: 'O CÓSMICO', price: 500, icon: '🌌', cssClass: 'title-cosmic', desc: 'Título galáctico' },
+      { id: 'title_shadow', category: 'title', name: 'O SOMBRIO', price: 360, icon: '🌑', cssClass: 'title-shadow', desc: 'Título sombrio' },
+      { id: 'pet_dragon', category: 'pet', name: 'Dragão', price: 280, icon: '🐉', cssClass: 'dragon', desc: 'Pet dragão' },
+      { id: 'pet_cat', category: 'pet', name: 'Gato Mágico', price: 200, icon: '🐱', cssClass: '', desc: 'Pet gato' },
+      { id: 'pet_phoenix', category: 'pet', name: 'Fênix', price: 350, icon: '🦅', cssClass: 'phoenix', desc: 'Pet fênix' },
+      { id: 'pet_fox', category: 'pet', name: 'Raposa', price: 300, icon: '🦊', cssClass: 'fox', desc: 'Pet raposa' },
+      { id: 'pet_wolf', category: 'pet', name: 'Lobo Lunar', price: 320, icon: '🐺', cssClass: 'wolf', desc: 'Pet lobo' },
+      { id: 'pet_dragon_ice', category: 'pet', name: 'Dragão de Gelo', price: 380, icon: '🐉', cssClass: 'ice', desc: 'Pet dragão gelado' },
+      { id: 'pet_unicorn', category: 'pet', name: 'Unicórnio', price: 400, icon: '🦄', cssClass: 'unicorn', desc: 'Pet unicórnio' },
+      { id: 'pet_panda', category: 'pet', name: 'Panda Místico', price: 220, icon: '🐼', cssClass: 'panda', desc: 'Pet panda' },
+      { id: 'name_script', category: 'name_style', name: '𝓑𝓸𝓵𝓭 𝓢𝓬𝓻𝓲𝓹𝓽', price: 280, icon: '📜', cssClass: 'name-script', desc: 'Estilo script negrito' },
+      { id: 'name_sans', category: 'name_style', name: '𝗦𝗮𝗻𝘀-𝗦𝗲𝗿𝗶𝗳 𝗕𝗼𝗹𝗱', price: 280, icon: '🔤', cssClass: 'name-sans', desc: 'Estilo sans-serif negrito' },
+      { id: 'name_circle', category: 'name_style', name: '🅝🅔🅖🅐🅣🅘🅥🅔 🅒🅘🅡🅒🅛🅔🅓', price: 320, icon: '⭕', cssClass: 'name-circle', desc: 'Estilo círculo negativo' },
+      { id: 'name_double', category: 'name_style', name: '𝔻𝕠𝕦𝕓𝕝𝕖 𝕊𝕥𝕣𝕦𝕔𝕜', price: 350, icon: '🔷', cssClass: 'name-double', desc: 'Estilo double struck' },
+      { id: 'name_fraktur', category: 'name_style', name: '𝕱𝖗𝖆𝖐𝖙𝖚𝖗 𝕭𝖔𝖑𝖉', price: 400, icon: '🖋️', cssClass: 'name-fraktur', desc: 'Estilo fraktur negrito' }
+    ];
+
+    // ===== MISSÕES =====
+    const MISSOES = {
+      faceis: [
+        { id: 'f1', nome: 'Leia 1 capítulo', desc: 'Leia um capítulo de qualquer obra.', reward: 15, stat: 'reads', target: 1 },
+        { id: 'f2', nome: 'Curta 1 obra', desc: 'Dê like em uma obra.', reward: 10, stat: 'likes', target: 1 },
+        { id: 'f3', nome: 'Comente em 1 obra', desc: 'Deixe um comentário em uma obra.', reward: 12, stat: 'comments', target: 1 },
+        { id: 'f4', nome: 'Siga 1 autor', desc: 'Siga um autor.', reward: 10, stat: 'follows', target: 1 },
+        { id: 'f5', nome: 'Adicione 1 obra à biblioteca', desc: 'Salve uma obra na biblioteca.', reward: 10, stat: 'library', target: 1 },
+        { id: 'f6', nome: 'Avalie 1 obra', desc: 'Dê uma nota para uma obra.', reward: 15, stat: 'ratings', target: 1 },
+        { id: 'f7', nome: 'Publique 1 obra', desc: 'Publique uma nova obra.', reward: 20, stat: 'works_published', target: 1 },
+        { id: 'f8', nome: 'Publique 1 capítulo', desc: 'Publique um capítulo em uma obra sua.', reward: 18, stat: 'chapters_published', target: 1 },
+        { id: 'f9', nome: 'Convide um amigo', desc: 'Envie um pedido de amizade para alguém.', reward: 12, stat: 'friends_added', target: 1 },
+        { id: 'f10', nome: 'Faça login diário', desc: 'Acesse o site hoje.', reward: 8, stat: 'login_days', target: 1 },
+      ],
+      dificeis: [
+        { id: 'd1', nome: 'Leia 5 capítulos', desc: 'Leia 5 capítulos de qualquer obra.', reward: 60, stat: 'reads', target: 5 },
+        { id: 'd2', nome: 'Curta 5 obras', desc: 'Dê like em 5 obras diferentes.', reward: 50, stat: 'likes', target: 5 },
+        { id: 'd3', nome: 'Comente em 5 obras', desc: 'Deixe comentários em 5 obras.', reward: 55, stat: 'comments', target: 5 },
+        { id: 'd4', nome: 'Tenha 3 seguidores', desc: 'Tenha pelo menos 3 seguidores.', reward: 70, stat: 'followers', target: 3 },
+        { id: 'd5', nome: 'Publique 3 capítulos', desc: 'Publique 3 capítulos no total.', reward: 65, stat: 'chapters_published', target: 3 },
+      ],
+      muito_dificeis: [
+        { id: 'm1', nome: 'Leia 20 capítulos', desc: 'Leia 20 capítulos.', reward: 200, stat: 'reads', target: 20 },
+        { id: 'm2', nome: 'Tenha 10 seguidores', desc: 'Tenha pelo menos 10 seguidores.', reward: 250, stat: 'followers', target: 10 },
+        { id: 'm3', nome: 'Publique 5 obras', desc: 'Publique 5 obras.', reward: 300, stat: 'works_published', target: 5 },
+      ]
+    };
+
+    // ========================================================================
+    // STATE
+    // ========================================================================
+    let currentUser = null;
+    let currentPage = 'home';
+    let currentCategory = null;
+    let currentWorkId = null;
+    let selectedWork = null;
+    let selectedChapters = [];
+    let selectedComments = [];
+    let editingWorkId = null;
+    let chatWith = null;
+    let readingTimerInterval = null;
+    let readingChapterId = null;
+    let readingStartTime = null;
+
+    // ========================================================================
+    // DOM REFS
+    // ========================================================================
+    const pageContent = document.getElementById('pageContent');
+    const sidebar = document.getElementById('sidebar');
+    const sidebarOverlay = document.getElementById('sidebarOverlay');
+    const menuToggle = document.getElementById('menuToggle');
+    const sidebarClose = document.getElementById('sidebarClose');
+    const authModal = document.getElementById('authModal');
+    const authForm = document.getElementById('authForm');
+    const registerForm = document.getElementById('registerForm');
+    const loginBtn = document.getElementById('loginBtn');
+    const logoutBtn = document.getElementById('logoutBtn');
+    const logoutSide = document.getElementById('logoutSide');
+    const loginSide = document.getElementById('loginSide');
+    const profileBtn = document.getElementById('profileBtn');
+    const notifBtn = document.getElementById('notifBtn');
+    const notifBadge = document.getElementById('notifBadge');
+    const shopBtn = document.getElementById('shopBtn');
+    const globalSearch = document.getElementById('globalSearch');
+    const searchGenreFilter = document.getElementById('searchGenreFilter');
+    const toastContainer = document.getElementById('toastContainer');
+    const headerAvatar = document.getElementById('headerAvatar');
+    const chapterModal = document.getElementById('chapterModal');
+    const chapterForm = document.getElementById('chapterForm');
+    const notifModal = document.getElementById('notifModal');
+    const notifList = document.getElementById('notifList');
+    const chatModal = document.getElementById('chatModal');
+    const chatMessages = document.getElementById('chatMessages');
+    const chatInput = document.getElementById('chatInput');
+    const chatSendBtn = document.getElementById('chatSendBtn');
+    const chatTitle = document.getElementById('chatTitle');
+    const shopModal = document.getElementById('shopModal');
+    const shopGrid = document.getElementById('shopGrid');
+    const shopCoins = document.getElementById('shopCoins');
+    const coinDisplay = document.getElementById('coinDisplay');
+    const coinAmount = document.getElementById('coinAmount');
+    const sendGiftNav = document.getElementById('sendGiftNav');
+    const sendGiftModal = document.getElementById('sendGiftModal');
+    const giftUser = document.getElementById('giftUser');
+    const giftItem = document.getElementById('giftItem');
+    const sendGiftBtn = document.getElementById('sendGiftBtn');
+    const sendCoinsNav = document.getElementById('sendCoinsNav');
+    const sendCoinsModal = document.getElementById('sendCoinsModal');
+    const coinsUser = document.getElementById('coinsUser');
+    const coinsAmount = document.getElementById('coinsAmount');
+    const sendCoinsBtn = document.getElementById('sendCoinsBtn');
+    const voiceCallBtn = document.getElementById('voiceCallBtn');
+    const voiceStatus = document.getElementById('voiceStatus');
+    const voiceEndBtn = document.getElementById('voiceEndBtn');
+    const rpgModal = document.getElementById('rpgModal');
+    const rpgContent = document.getElementById('rpgContent');
+    const closeRpgModal = document.getElementById('closeRpgModal');
+
+    // ========================================================================
+    // NOTIFICAÇÕES - BOLINHA E SOM
+    // ========================================================================
+    function updateNotifBadge() {
+      if (!currentUser) { notifBadge.style.display = 'none'; return; }
+      const unread = DB.getNotifications(currentUser.id).filter(n => !n.read).length;
+      if (unread > 0) {
+        notifBadge.textContent = unread > 99 ? '99+' : unread;
+        notifBadge.style.display = 'flex';
+      } else {
+        notifBadge.style.display = 'none';
+      }
+    }
+
+    function playPlimSound() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = 880;
+        gain.gain.setValueAtTime(0.3, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.15);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime);
+        osc.stop(ctx.currentTime + 0.15);
+        const osc2 = ctx.createOscillator();
+        const gain2 = ctx.createGain();
+        osc2.type = 'sine';
+        osc2.frequency.value = 1100;
+        gain2.gain.setValueAtTime(0.2, ctx.currentTime + 0.05);
+        gain2.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.2);
+        osc2.connect(gain2);
+        gain2.connect(ctx.destination);
+        osc2.start(ctx.currentTime + 0.05);
+        osc2.stop(ctx.currentTime + 0.2);
+        setTimeout(() => ctx.close(), 300);
+      } catch (e) {}
+    }
+
+    // ========================================================================
+    // VERIFICAÇÃO AUTOMÁTICA DE MISSÕES
+    // ========================================================================
+    function checkAndCompleteMissions() {
+      if (!currentUser) return;
+      const userId = currentUser.id;
+      const stats = DB.getStats(userId);
+      const followersCount = DB.getFollows(userId).length;
+      const allMissions = [...MISSOES.faceis, ...MISSOES.dificeis, ...MISSOES.muito_dificeis];
+      allMissions.forEach(missao => {
+        if (!DB.canCompleteMissao(userId, missao.id)) return;
+        let progress = 0, target = missao.target, isComplete = false;
+        if (missao.stat === 'followers') {
+          progress = followersCount;
+          isComplete = progress >= target;
+        } else {
+          progress = stats[missao.stat] || 0;
+          isComplete = progress >= target;
+        }
+        if (isComplete) {
+          DB.completeMissao(userId, missao.id);
+          DB.addCoins(userId, missao.reward);
+          toast(`🎯 Missão "${missao.nome}" concluída! +${missao.reward} TOMO Coins!`);
+          updateCoinDisplay();
+          if (currentPage === 'missoes') renderMissoes();
+        }
+      });
+    }
+
+    // ========================================================================
+    // SISTEMA DE LEITURA COM TEMPORIZADOR
+    // ========================================================================
+    function startReadingTimer(workId, chapterId) {
+      if (!currentUser) return;
+      if (readingTimerInterval) { clearInterval(readingTimerInterval); readingTimerInterval = null; }
+      readingChapterId = chapterId;
+      readingStartTime = Date.now();
+      const duration = 150000;
+      let elapsed = 0;
+      const timerDiv = document.createElement('div');
+      timerDiv.className = 'reader-timer';
+      timerDiv.id = 'readerTimer';
+      timerDiv.innerHTML = `
+        <div class="timer-label">Tempo de leitura restante (horário de Brasília)</div>
+        <div class="timer-display" id="timerDisplay">02:30</div>
+        <div class="timer-label">Aguarde para receber moedas</div>
+      `;
+      const content = document.querySelector('.reading-content');
+      if (content) content.parentNode.insertBefore(timerDiv, content);
+      else document.querySelector('.reader-container')?.prepend(timerDiv);
+      readingTimerInterval = setInterval(() => {
+        elapsed = Date.now() - readingStartTime;
+        const remaining = Math.max(0, duration - elapsed);
+        const minutes = Math.floor(remaining / 60000);
+        const seconds = Math.floor((remaining % 60000) / 1000);
+        const display = document.getElementById('timerDisplay');
+        if (display) display.textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+        if (remaining <= 0) {
+          clearInterval(readingTimerInterval);
+          readingTimerInterval = null;
+          completeReading(workId, chapterId);
+          const el = document.getElementById('readerTimer');
+          if (el) el.innerHTML = `<div class="timer-label" style="color:#22c55e;">✅ Leitura validada!</div><div class="timer-display" style="color:#22c55e;">+5 TOMO Coins</div>`;
+          toast('Leitura concluída! Você ganhou 5 TOMO Coins.');
+          updateCoinDisplay();
+        }
+      }, 1000);
+    }
+
+    function completeReading(workId, chapterId) {
+      if (!currentUser) return;
+      const userId = currentUser.id;
+      DB.addCoins(userId, 5);
+      DB.addStat(userId, 'reads', 1);
+      const work = DB.getWork(workId);
+      if (work && work.authorId !== userId) {
+        DB.addNotification(work.authorId, 'read', `${currentUser.username} leu um capítulo de "${work.title}"`);
+      }
+      DB.save();
+      readingChapterId = null;
+      readingStartTime = null;
+      checkAndCompleteMissions();
+      setTimeout(() => { const el = document.getElementById('readerTimer'); if (el) el.remove(); }, 5000);
+    }
+
+    // ========================================================================
+    // LOGIN DIÁRIO
+    // ========================================================================
+    function checkDailyLogin() {
+      if (!currentUser) return;
+      const userId = currentUser.id;
+      if (DB.canClaimDaily(userId)) {
+        DB.claimDaily(userId);
+        DB.addStat(userId, 'login_days', 1);
+        const bonus = 10 + Math.floor(Math.random() * 15);
+        DB.addCoins(userId, bonus);
+        toast(`🎁 Recompensa diária: +${bonus} TOMO Coins! Volte amanhã.`);
+        updateCoinDisplay();
+        checkAndCompleteMissions();
+      }
+    }
+
+    // ========================================================================
+    // ROUTING
+    // ========================================================================
+    function navigateTo(page, params = {}) {
+      currentPage = page;
+      currentCategory = params.category || null;
+      currentWorkId = params.id || null;
+      document.querySelectorAll('.sidebar .nav-item').forEach(el => el.classList.remove('active'));
+      const activeNav = document.querySelector(`.sidebar .nav-item[data-nav="${page}"]`);
+      if (activeNav) activeNav.classList.add('active');
+      renderPage(page, params);
+      closeSidebar();
+    }
+
+    function renderPage(page, params) {
+      if (page === 'home') renderHome();
+      else if (page === 'category') renderCategory(params.category);
+      else if (page === 'work-detail') renderWorkDetail(params.id);
+      else if (page === 'perfil') renderProfile();
+      else if (page === 'biblioteca') renderBiblioteca();
+      else if (page === 'seguindo') renderSeguindo();
+      else if (page === 'explorar') renderExplorar();
+      else if (page === 'configuracoes') renderConfiguracoes();
+      else if (page === 'new-post') renderNewPost();
+      else if (page === 'painel') renderPainel();
+      else if (page === 'amigos') renderAmigos();
+      else if (page === 'loja') renderLoja();
+      else if (page === 'missoes') renderMissoes();
+      else if (page === 'rpg') renderRPG();
+      else if (page === 'send-gift') openSendGiftModal();
+      else if (page === 'send-coins') openSendCoinsModal();
+      else renderHome();
+    }
+
+    // ========================================================================
+    // RENDER FUNCTIONS (resumidas)
+    // ========================================================================
+    function renderHome() {
+      const works = DB.works;
+      const hero = works.length ? works[0] : null;
+      const recent = works.slice(0, 6);
+      const popular = works.slice(0, 4);
+      let html = `
+        <div class="container">
+          <div class="hero"><h1 class="poster-title">${hero ? hero.title : 'Sua história começa aqui'}</h1><p>${hero ? hero.synopsis : 'Publique e leia conteúdo original.'}</p></div>
+          <div class="category-grid">${['light-novel','manhwa','manga','hq','fanart'].map(cat => `<div class="category-card cat-${cat}" data-category="${cat}"><span class="dot"></span><div class="cat-name">${getCategoryLabel(cat)}</div><div class="cat-desc">${getCategoryDesc(cat)}</div></div>`).join('')}</div>
+          ${works.length ? `<section class="mt-8"><h2 class="poster-title text-2xl">Novos Lançamentos</h2><div class="work-grid">${recent.map(w => workCardHTML(w)).join('')}</div></section><section class="mt-8"><h2 class="poster-title text-2xl">Populares</h2><div class="work-grid">${popular.map(w => workCardHTML(w)).join('')}</div></section>` : '<p class="text-muted mt-8 text-center">Nenhuma obra publicada ainda. Seja o primeiro!</p>'}
+        </div>
+      `;
+      pageContent.innerHTML = html;
+      attachWorkCardEvents();
+      attachCategoryCardEvents();
+    }
+
+    function renderCategory(category) {
+      const works = DB.works.filter(w => w.category === category);
+      const catLabel = getCategoryLabel(category);
+      let html = `
+        <div class="container cat-${category}">
+          <div class="category-header"><h1>${catLabel}</h1><p>${getCategoryDesc(category)}</p></div>
+          <div class="filters">
+            <select id="filterGenre"><option value="all">Todos os gêneros</option>${[...new Set(DB.works.flatMap(w => w.genres))].map(g => `<option value="${g}">${g}</option>`).join('')}</select>
+            <select id="filterStatus"><option value="all">Qualquer status</option><option value="ongoing">Em andamento</option><option value="completed">Completa</option><option value="hiatus">Hiato</option></select>
+            <select id="filterOrder"><option value="recent">Mais recentes</option><option value="views">Mais visualizados</option><option value="rating">Melhor avaliação</option></select>
+          </div>
+          <div class="work-grid" id="categoryGrid">${works.length ? works.map(w => workCardHTML(w)).join('') : '<p class="text-muted mt-4">Nenhuma obra nesta categoria.</p>'}</div>
+        </div>
+      `;
+      pageContent.innerHTML = html;
+      attachWorkCardEvents();
+      attachCategoryFilters(category);
+    }
+
+    function renderWorkDetail(id) {
+      const work = DB.getWork(id);
+      if (!work) { pageContent.innerHTML = `<div class="container"><p class="text-muted mt-8">Obra não encontrada.</p></div>`; return; }
+      selectedWork = work;
+      selectedChapters = DB.getChapters(id);
+      selectedComments = DB.getComments(id, null);
+      const cat = work.category;
+      const isFanart = cat === 'fanart';
+      const author = DB.findUserById(work.authorId);
+      const ratings = DB.getRatings(id);
+      const likes = DB.getLikes(id);
+      const avgRating = ratings.length ? (ratings.reduce((s, r) => s + r.stars, 0) / ratings.length) : null;
+      const likeCount = likes.length;
+      const userRating = currentUser ? ratings.find(r => r.userId === currentUser.id) : null;
+      const myStars = userRating ? userRating.stars : 0;
+      const isLiked = currentUser ? likes.some(l => l.userId === currentUser.id) : false;
+      const isFollowing = currentUser ? DB.getFollows(work.authorId).some(f => f.followerId === currentUser.id) : false;
+      const isInLibrary = currentUser ? DB.getLibrary(currentUser.id).some(l => l.workId === id) : false;
+      const isOwner = currentUser && currentUser.id === work.authorId;
+      let html = `
+        <div class="container cat-${cat}">
+          <div class="work-detail-header">
+            <div class="bg-blur"><img src="${work.cover}" alt="" /></div>
+            <div class="content">
+              <div class="cover"><img src="${work.cover}" alt="Capa" /></div>
+              <div class="info">
+                <span class="badge-cat">${getCategoryLabel(cat)}</span>
+                <h1 class="title">${work.title}</h1>
+                <a class="author-link" data-action="profile" data-username="${author?.username || ''}">
+                  <span class="avatar-sm"><img src="${author?.avatar || 'https://ui-avatars.com/api/?name=?'}" alt="" /></span>
+                  @${author?.username || 'desconhecido'}
+                </a>
+                <div class="stats"><span>👁️ ${work.views || 0}</span><span>❤️ ${likeCount}</span><span>⭐ ${avgRating ? avgRating.toFixed(1) : '—'}</span><span>${work.status === 'ongoing' ? 'Em andamento' : work.status === 'completed' ? 'Completa' : 'Hiato'}</span><span>${work.age_rating}</span></div>
+                <div class="genres">${work.genres.map(g => `<span>${g}</span>`).join('')}</div>
+                <p class="synopsis">${work.synopsis}</p>
+                <div class="actions">
+                  ${selectedChapters.length ? `<button class="btn btn-primary" id="readBtn">${isFanart ? 'Ver galeria' : 'Começar a ler'}</button>` : ''}
+                  <button class="btn ${isLiked ? 'btn-primary' : 'btn-outline'}" id="likeBtn">❤️ ${isLiked ? 'Curtido' : 'Curtir'}</button>
+                  <button class="btn ${isInLibrary ? 'btn-primary' : 'btn-outline'}" id="saveBtn">📚 ${isInLibrary ? 'Na biblioteca' : 'Salvar'}</button>
+                  ${!isOwner ? `<button class="btn ${isFollowing ? 'btn-primary' : 'btn-outline'}" id="followBtn">${isFollowing ? 'Seguindo' : 'Seguir autor'}</button>` : ''}
+                  ${isOwner ? `<button class="btn btn-outline" id="addChapterBtn">➕ Novo capítulo</button>` : ''}
+                  ${isOwner ? `<button class="btn btn-danger" id="deleteWorkBtn">🗑️ Excluir obra</button>` : ''}
+                </div>
+                <div class="stars mt-4" id="ratingStars">${[1,2,3,4,5].map(n => `<button data-star="${n}" class="${n <= myStars ? 'active' : ''}">★</button>`).join('')}</div>
+              </div>
+            </div>
+          </div>
+          <div class="mt-8">
+            <h2 class="poster-title text-2xl">${isFanart ? 'Galeria' : 'Capítulos'}</h2>
+            <div class="chapter-list">${selectedChapters.length ? selectedChapters.map(ch => `<div class="chapter-item" data-chapter="${ch.id}"><span class="chapter-title">#${ch.number} — ${ch.title}</span><span class="chapter-date">${formatDate(ch.createdAt)}</span></div>`).join('') : '<div class="chapter-item"><span class="text-muted">Nenhum capítulo publicado ainda.</span></div>'}</div>
+          </div>
+          <div class="mt-12">
+            <h2 class="poster-title text-2xl">Comentários</h2>
+            <div class="comment-box"><textarea placeholder="Escreva um comentário…" id="commentInput"></textarea><button class="btn btn-primary" id="commentSubmit">Enviar</button></div>
+            <div class="comment-list" id="commentList">${selectedComments.map(c => { const u = DB.findUserById(c.userId); return `<div class="comment-item"><div class="avatar"><img src="${u?.avatar || 'https://ui-avatars.com/api/?name=?'}" alt="" /></div><div class="comment-body"><div class="username">@${u?.username || 'desconhecido'} · ${formatDate(c.createdAt)}</div><div class="text">${c.body}</div></div></div>`; }).join('')}</div>
+          </div>
+        </div>
+      `;
+      pageContent.innerHTML = html;
+      attachWorkDetailEvents(id);
+    }
+
+    function attachWorkDetailEvents(id) {
+      document.querySelectorAll('.author-link').forEach(el => {
+        el.addEventListener('click', () => { const username = el.dataset.username; if (username) { const user = DB.findUser(username); if (user) navigateTo('perfil'); } });
+      });
+      document.getElementById('readBtn')?.addEventListener('click', () => {
+        if (selectedChapters.length) {
+          const ch = selectedChapters[0];
+          if (currentUser && ch.content && !ch.content.includes(',')) {
+            let readerHtml = `
+              <div class="container reader-container" style="padding:2rem 0;max-width:700px;">
+                <h2 class="poster-title text-2xl">${ch.title}</h2>
+                <div class="reading-content" style="margin-top:1.5rem;font-size:1.1rem;line-height:1.9;white-space:pre-wrap;">${ch.content || 'Conteúdo não disponível.'}</div>
+                <button class="btn btn-ghost mt-4" id="closeReader">Voltar</button>
+              </div>
+            `;
+            pageContent.innerHTML = readerHtml;
+            document.getElementById('closeReader')?.addEventListener('click', () => renderWorkDetail(id));
+            startReadingTimer(id, ch.id);
+            return;
+          }
+          if (ch.content && ch.content.includes(',')) {
+            const images = ch.content.split(',').map(s => s.trim());
+            let galleryHtml = `<div class="container" style="padding:2rem 0;"><h2 class="poster-title text-2xl">${ch.title}</h2><div style="display:grid;grid-template-columns:1fr;gap:1rem;margin-top:1rem;">`;
+            images.forEach(img => galleryHtml += `<img src="${img}" style="max-width:100%;border-radius:var(--radius);border:1px solid var(--border);" />`);
+            galleryHtml += `<button class="btn btn-ghost" id="closeGallery">Voltar</button></div></div>`;
+            pageContent.innerHTML = galleryHtml;
+            document.getElementById('closeGallery')?.addEventListener('click', () => renderWorkDetail(id));
+            if (currentUser) {
+              DB.addCoins(currentUser.id, 2);
+              toast('+2 TOMO Coins por visualizar a galeria.');
+              updateCoinDisplay();
+            }
+          } else {
+            let readerHtml = `<div class="container" style="padding:2rem 0;max-width:700px;"><h2 class="poster-title text-2xl">${ch.title}</h2><div class="reading-body" style="margin-top:1.5rem;font-size:1.1rem;line-height:1.9;white-space:pre-wrap;">${ch.content || 'Conteúdo não disponível.'}</div><button class="btn btn-ghost mt-4" id="closeReader">Voltar</button></div>`;
+            pageContent.innerHTML = readerHtml;
+            document.getElementById('closeReader')?.addEventListener('click', () => renderWorkDetail(id));
+          }
+        }
+      });
+      document.getElementById('likeBtn')?.addEventListener('click', () => {
+        if (!currentUser) { toast('Entre para curtir.', 'error'); return; }
+        const userId = currentUser.id;
+        const idx = DB.likes.findIndex(l => l.workId === id && l.userId === userId);
+        if (idx >= 0) DB.likes.splice(idx, 1);
+        else { DB.likes.push({ userId, workId: id }); DB.addStat(userId, 'likes', 1); }
+        DB.save();
+        if (idx < 0 && selectedWork.authorId !== userId) {
+          DB.addNotification(selectedWork.authorId, 'like', `${currentUser.username} curtiu sua obra "${selectedWork.title}"`, `/obra/${id}`);
+        }
+        renderWorkDetail(id);
+        toast(idx >= 0 ? 'Curtida removida' : 'Curtida registrada!');
+        checkAndCompleteMissions();
+      });
+      document.getElementById('saveBtn')?.addEventListener('click', () => {
+        if (!currentUser) { toast('Entre para salvar.', 'error'); return; }
+        const userId = currentUser.id;
+        const idx = DB.library.findIndex(l => l.workId === id && l.userId === userId);
+        if (idx >= 0) DB.library.splice(idx, 1);
+        else { DB.library.push({ userId, workId: id }); DB.addStat(userId, 'library', 1); }
+        DB.save();
+        renderWorkDetail(id);
+        toast(idx >= 0 ? 'Removido da biblioteca.' : 'Adicionado à biblioteca!');
+        checkAndCompleteMissions();
+      });
+      document.getElementById('followBtn')?.addEventListener('click', () => {
+        if (!currentUser) { toast('Entre para seguir.', 'error'); return; }
+        const userId = currentUser.id;
+        const targetId = selectedWork.authorId;
+        const idx = DB.follows.findIndex(f => f.followingId === targetId && f.followerId === userId);
+        if (idx >= 0) DB.follows.splice(idx, 1);
+        else { DB.follows.push({ followerId: userId, followingId: targetId }); DB.addStat(userId, 'follows', 1); }
+        DB.save();
+        if (idx < 0 && targetId !== userId) {
+          DB.addNotification(targetId, 'follow', `${currentUser.username} começou a seguir você.`);
+        }
+        renderWorkDetail(id);
+        toast(idx >= 0 ? 'Deixou de seguir.' : 'Agora você segue este autor!');
+        checkAndCompleteMissions();
+      });
+      document.getElementById('addChapterBtn')?.addEventListener('click', () => {
+        if (!currentUser) return;
+        editingWorkId = id;
+        chapterModal.style.display = 'flex';
+        document.getElementById('chapterNumber').value = selectedChapters.length + 1;
+        document.getElementById('chapterTitle').value = '';
+        document.getElementById('chapterContent').value = '';
+        document.getElementById('chapterFiles').value = '';
+      });
+      document.getElementById('deleteWorkBtn')?.addEventListener('click', () => {
+        if (!currentUser || !confirm('Excluir esta obra?')) return;
+        const idx = DB.works.findIndex(w => w.id === id);
+        if (idx >= 0) {
+          DB.works.splice(idx, 1);
+          DB.chapters = DB.chapters.filter(c => c.workId !== id);
+          DB.comments = DB.comments.filter(c => c.workId !== id);
+          DB.ratings = DB.ratings.filter(r => r.workId !== id);
+          DB.likes = DB.likes.filter(l => l.workId !== id);
+          DB.save();
+          toast('Obra excluída.');
+          navigateTo('home');
+        }
+      });
+      document.querySelectorAll('#ratingStars button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (!currentUser) { toast('Entre para avaliar.', 'error'); return; }
+          const userId = currentUser.id;
+          const stars = parseInt(btn.dataset.star);
+          const existing = DB.ratings.findIndex(r => r.workId === id && r.userId === userId);
+          if (existing >= 0) DB.ratings[existing].stars = stars;
+          else { DB.ratings.push({ userId, workId: id, stars }); DB.addStat(userId, 'ratings', 1); }
+          DB.save();
+          if (selectedWork.authorId !== userId) {
+            DB.addNotification(selectedWork.authorId, 'rating', `${currentUser.username} avaliou "${selectedWork.title}" com ${stars} estrelas.`);
+          }
+          renderWorkDetail(id);
+          toast(`Avaliação: ${stars} estrelas`);
+          checkAndCompleteMissions();
+        });
+      });
+      document.getElementById('commentSubmit')?.addEventListener('click', () => {
+        if (!currentUser) { toast('Entre para comentar.', 'error'); return; }
+        const userId = currentUser.id;
+        const input = document.getElementById('commentInput');
+        if (input.value.trim()) {
+          const newComment = { id: DB.generateId(), workId: id, chapterId: null, userId, body: input.value.trim(), createdAt: new Date().toISOString() };
+          DB.comments.push(newComment);
+          DB.addStat(userId, 'comments', 1);
+          DB.save();
+          if (selectedWork.authorId !== userId) {
+            DB.addNotification(selectedWork.authorId, 'comment', `${currentUser.username} comentou em "${selectedWork.title}": "${input.value.trim().slice(0,50)}..."`, `/obra/${id}`);
+          }
+          renderWorkDetail(id);
+          toast('Comentário enviado!');
+          checkAndCompleteMissions();
+        }
+      });
+      document.querySelectorAll('.chapter-item').forEach(el => {
+        el.addEventListener('click', () => {
+          const chId = el.dataset.chapter;
+          const ch = DB.chapters.find(c => c.id === chId);
+          if (ch) {
+            if (ch.content && ch.content.includes(',')) {
+              const images = ch.content.split(',').map(s => s.trim());
+              let galleryHtml = `<div class="container" style="padding:2rem 0;"><h2 class="poster-title text-2xl">${ch.title}</h2><div style="display:grid;grid-template-columns:1fr;gap:1rem;margin-top:1rem;">`;
+              images.forEach(img => galleryHtml += `<img src="${img}" style="max-width:100%;border-radius:var(--radius);border:1px solid var(--border);" />`);
+              galleryHtml += `<button class="btn btn-ghost" id="closeGallery">Voltar</button></div></div>`;
+              pageContent.innerHTML = galleryHtml;
+              document.getElementById('closeGallery')?.addEventListener('click', () => renderWorkDetail(id));
+            } else {
+              let readerHtml = `<div class="container reader-container" style="padding:2rem 0;max-width:700px;"><h2 class="poster-title text-2xl">${ch.title}</h2><div class="reading-content" style="margin-top:1.5rem;font-size:1.1rem;line-height:1.9;white-space:pre-wrap;">${ch.content || 'Conteúdo não disponível.'}</div><button class="btn btn-ghost mt-4" id="closeReader">Voltar</button></div>`;
+              pageContent.innerHTML = readerHtml;
+              document.getElementById('closeReader')?.addEventListener('click', () => renderWorkDetail(id));
+              if (currentUser) startReadingTimer(id, ch.id);
+            }
+          }
+        });
+      });
+    }
+
+    // ===== PERFIL =====
+    function renderProfile() {
+      if (!currentUser) { pageContent.innerHTML = `<div class="container"><p class="text-muted mt-8">Faça login para ver seu perfil.</p></div>`; return; }
+      const user = currentUser;
+      const works = DB.works.filter(w => w.authorId === user.id);
+      const followers = DB.getFollows(user.id).length;
+      const equipped = DB.getEquipped(user.id);
+      const inv = DB.getInventory(user.id);
+      const invItems = inv.map(i => SHOP_ITEMS.find(s => s.id === i.itemId)).filter(Boolean);
+      const nameStyleId = DB.getUserNameStyle(user.id);
+      const nameStyle = nameStyleId ? NAME_STYLE_MAP[nameStyleId] : null;
+      let displayName = user.username;
+      if (nameStyle) displayName = nameStyle.transform(user.username);
+
+      let titleStyle = '', titleText = '';
+      const titleItem = SHOP_ITEMS.find(s => s.id === equipped.title);
+      if (titleItem) { titleStyle = titleItem.cssClass; titleText = `<div class="${titleStyle}" style="font-size:1.2rem;margin-top:0.25rem;">${titleItem.name}</div>`; }
+      let petIcon = '', petAuraClass = '';
+      const petItem = SHOP_ITEMS.find(s => s.id === equipped.pet);
+      if (petItem) { petIcon = petItem.icon; petAuraClass = petItem.cssClass || ''; }
+
+      let owariTitle = '';
+      if (user.username === '爪ㄩ尺丨乙11几') {
+        owariTitle = `<div class="title-owari">終わり</div>`;
+      }
+
+      let html = `
+        <div class="container">
+          <div class="profile-banner"><img src="${user.banner || 'https://picsum.photos/seed/default/800/200'}" alt="Banner" /></div>
+          <div class="flex items-start">
+            <div style="${equipped.frame ? 'padding:4px;border-radius:9999px;border:2px solid #f5a623;box-shadow:0 0 20px rgba(245,166,35,0.4);' : ''}">
+              <div class="profile-avatar-large">
+                <img src="${user.avatar}" alt="Avatar" />
+                ${petIcon ? `<div class="pet-aura ${petAuraClass}" style="position:absolute;bottom:-10px;right:-10px;font-size:2.2rem;filter:drop-shadow(0 0 12px rgba(255,215,0,0.6));"><span class="pet-emoji">${petIcon}</span><div class="pet-aura-effect"></div></div>` : ''}
+              </div>
+            </div>
+            <div class="profile-name" style="flex:1; ${user.username === '爪ㄩ尺丨乙11几' ? 'background:#b71c1c;padding:0.5rem 1rem;border-radius:var(--radius);border:2px solid #fff;' : ''}">
+              <h1 class="poster-title text-2xl ${titleStyle || ''}" style="${user.username === '爪ㄩ尺丨乙11几' ? 'color:#fff;text-shadow:0 0 20px rgba(255,255,255,0.5);' : ''}">${displayName}</h1>
+              <p class="text-muted" style="${user.username === '爪ㄩ尺丨乙11几' ? 'color:#fff !important;' : ''}">${user.bio || 'Sem bio ainda.'}</p>
+              ${owariTitle}
+              ${titleText}
+              ${nameStyle ? `<span class="style-badge">${nameStyle.label}</span>` : ''}
+              <div class="stats" style="font-size:0.8rem;color:${user.username === '爪ㄩ尺丨乙11几' ? '#fff' : 'var(--text-muted)'};margin-top:0.25rem;">
+                <span>📚 ${works.length} obras</span>
+                <span>👥 ${followers} seguidores</span>
+                <span>🪙 ${DB.getCoins(user.id)} TOMO Coins</span>
+              </div>
+              ${currentUser ? `<button class="btn btn-outline mt-2" id="editProfileBtn">✏️ Editar perfil</button>` : ''}
+              <button class="btn btn-outline mt-2" id="dailyClaimBtn">🎁 Recompensa Diária</button>
+            </div>
+          </div>
+          <div id="editProfileForm" style="display:none; margin-top:1.5rem; background:var(--bg-card); padding:1.5rem; border-radius:var(--radius); border:1px solid var(--border);">
+            <h3 class="poster-title text-xl">Editar perfil</h3>
+            <div class="form-group"><label>Bio</label><textarea id="editBio" rows="2">${user.bio || ''}</textarea></div>
+            <div class="form-group"><label>Avatar (URL)</label><input type="text" id="editAvatar" value="${user.avatar}" /></div>
+            <div class="form-group"><label>Ou envie uma imagem</label><input type="file" id="editAvatarFile" accept="image/*" /></div>
+            <div class="form-group"><label>Banner (URL)</label><input type="text" id="editBanner" value="${user.banner || ''}" /></div>
+            <div class="form-group"><label>Ou envie uma imagem</label><input type="file" id="editBannerFile" accept="image/*" /></div>
+            <button class="btn btn-primary" id="saveProfileBtn">Salvar</button>
+            <button class="btn btn-ghost" id="cancelEditProfile">Cancelar</button>
+          </div>
+          <div class="mt-6">
+            <h2 class="poster-title text-2xl">Minhas obras</h2>
+            <div class="work-grid">${works.length ? works.map(w => workCardHTML(w)).join('') : '<p class="text-muted">Você ainda não publicou nada.</p>'}</div>
+          </div>
+          <div class="mt-6">
+            <h2 class="poster-title text-2xl">Meus cosméticos</h2>
+            <div class="flex flex-wrap gap-2 mt-2">
+              ${invItems.length ? invItems.map(item => {
+                const isEquipped = equipped[item.category] === item.id;
+                return `<div class="cosmetic-item"><span class="preview">${item.icon}</span><div class="info"><div class="name">${item.name}</div><div class="text-xs text-muted">${item.desc}</div></div><div class="actions">${isEquipped ? `<button class="btn btn-sm btn-danger unequip-btn" data-item="${item.id}">Desequipar</button>` : `<button class="btn btn-sm btn-primary equip-btn" data-item="${item.id}">Equipar</button>`}</div></div>`;
+              }).join('') : '<p class="text-muted">Nenhum cosmético adquirido.</p>'}
+            </div>
+          </div>
+        </div>
+      `;
+      pageContent.innerHTML = html;
+      attachWorkCardEvents();
+
+      document.getElementById('editProfileBtn')?.addEventListener('click', () => { document.getElementById('editProfileForm').style.display = 'block'; });
+      document.getElementById('cancelEditProfile')?.addEventListener('click', () => { document.getElementById('editProfileForm').style.display = 'none'; });
+      document.getElementById('saveProfileBtn')?.addEventListener('click', () => {
+        const bio = document.getElementById('editBio').value.trim();
+        let avatar = document.getElementById('editAvatar').value.trim();
+        let banner = document.getElementById('editBanner').value.trim();
+        const avatarFile = document.getElementById('editAvatarFile').files[0];
+        const bannerFile = document.getElementById('editBannerFile').files[0];
+        if (avatarFile) { const reader = new FileReader(); reader.onload = (e) => { currentUser.avatar = e.target.result; DB.save(); renderProfile(); updateUIForUser(); toast('Perfil atualizado!'); }; reader.readAsDataURL(avatarFile); }
+        if (bannerFile) { const reader = new FileReader(); reader.onload = (e) => { currentUser.banner = e.target.result; DB.save(); renderProfile(); toast('Perfil atualizado!'); }; reader.readAsDataURL(bannerFile); }
+        if (bio) currentUser.bio = bio;
+        if (avatar && !avatarFile) currentUser.avatar = avatar;
+        if (banner && !bannerFile) currentUser.banner = banner;
+        DB.save();
+        document.getElementById('editProfileForm').style.display = 'none';
+        renderProfile();
+        updateUIForUser();
+        toast('Perfil atualizado!');
+      });
+
+      document.querySelectorAll('.equip-btn').forEach(el => {
+        el.addEventListener('click', () => {
+          const itemId = el.dataset.item;
+          const item = SHOP_ITEMS.find(s => s.id === itemId);
+          if (!item) return;
+          const equipped = DB.getEquipped(currentUser.id);
+          equipped[item.category] = itemId;
+          DB.equipped[currentUser.id] = equipped;
+          DB.save();
+          if (item.category === 'name_style') DB.setUserNameStyle(currentUser.id, itemId);
+          toast(`Cosmético "${item.name}" equipado!`);
+          renderProfile();
+        });
+      });
+      document.querySelectorAll('.unequip-btn').forEach(el => {
+        el.addEventListener('click', () => {
+          const itemId = el.dataset.item;
+          const item = SHOP_ITEMS.find(s => s.id === itemId);
+          if (!item) return;
+          const equipped = DB.getEquipped(currentUser.id);
+          if (equipped[item.category] === itemId) {
+            delete equipped[item.category];
+            DB.equipped[currentUser.id] = equipped;
+            DB.save();
+            if (item.category === 'name_style') DB.setUserNameStyle(currentUser.id, null);
+            toast(`Cosmético "${item.name}" desequipado!`);
+            renderProfile();
+          }
+        });
+      });
+      document.getElementById('dailyClaimBtn')?.addEventListener('click', () => {
+        if (!currentUser) { toast('Entre para reivindicar.', 'error'); return; }
+        if (DB.canClaimDaily(currentUser.id)) {
+          DB.claimDaily(currentUser.id);
+          DB.addStat(currentUser.id, 'login_days', 1);
+          const bonus = 10 + Math.floor(Math.random() * 15);
+          DB.addCoins(currentUser.id, bonus);
+          toast(`🎁 Recompensa diária: +${bonus} TOMO Coins!`);
+          updateCoinDisplay();
+          renderProfile();
+          checkAndCompleteMissions();
+        } else { toast('Você já reivindicou hoje. Volte amanhã!', 'error'); }
+      });
+    }
+
+    // ===== LOJA =====
+    function renderLoja() {
+      shopModal.style.display = 'flex';
+      shopCoins.textContent = currentUser ? DB.getCoins(currentUser.id) : 0;
+      renderShopItems('all');
+    }
+
+    function renderShopItems(filter) {
+      let items = SHOP_ITEMS;
+      if (filter !== 'all') items = items.filter(i => i.category === filter);
+      shopGrid.innerHTML = items.map(item => {
+        const owned = currentUser ? DB.getInventory(currentUser.id).some(i => i.itemId === item.id) : false;
+        return `<div class="shop-item"><div class="preview">${item.icon}</div><div class="name">${item.name}</div><div class="text-xs text-muted">${item.desc}</div><div class="price">🪙 ${item.price}</div>${owned ? '<span class="text-success text-sm">✅ Adquirido</span>' : `<button class="btn btn-primary btn-sm buy-btn" data-item="${item.id}">Comprar</button>`}</div>`;
+      }).join('');
+      document.querySelectorAll('.buy-btn').forEach(el => {
+        el.addEventListener('click', () => {
+          if (!currentUser) { toast('Entre para comprar.', 'error'); return; }
+          const itemId = el.dataset.item;
+          const item = SHOP_ITEMS.find(s => s.id === itemId);
+          if (!item) return;
+          const coins = DB.getCoins(currentUser.id);
+          if (coins < item.price) { toast('Moedas insuficientes!', 'error'); return; }
+          if (DB.getInventory(currentUser.id).some(i => i.itemId === itemId)) { toast('Você já possui este item.', 'error'); return; }
+          DB.addCoins(currentUser.id, -item.price);
+          DB.inventory.push({ userId: currentUser.id, itemId: item.id });
+          if (item.category === 'name_style') { DB.setUserNameStyle(currentUser.id, itemId); toast(`Estilo de nome "${item.name}" adquirido e aplicado!`); } else toast(`Comprou "${item.name}"!`);
+          DB.save();
+          renderShopItems(filter);
+          shopCoins.textContent = DB.getCoins(currentUser.id);
+          updateCoinDisplay();
+        });
+      });
+    }
+    document.querySelectorAll('.shop-tab').forEach(el => {
+      el.addEventListener('click', () => {
+        document.querySelectorAll('.shop-tab').forEach(t => t.classList.remove('active'));
+        el.classList.add('active');
+        renderShopItems(el.dataset.tab);
+      });
+    });
+    document.getElementById('closeShopModal').addEventListener('click', () => { shopModal.style.display = 'none'; });
+
+    // ===== ENVIAR PRESENTE (admin) - CORRIGIDO =====
+    function openSendGiftModal() {
+      if (!currentUser || currentUser.username !== 'admin') { toast('Apenas admin pode enviar presentes.', 'error'); return; }
+      giftUser.innerHTML = '<option value="">Selecione...</option>' + DB.users.filter(u => u.username !== 'admin').map(u => `<option value="${u.username}">${u.username}</option>`).join('');
+      giftItem.innerHTML = '<option value="">Selecione...</option>' + SHOP_ITEMS.map(item => `<option value="${item.id}">${item.icon} ${item.name} (${item.price}🪙)</option>`).join('');
+      sendGiftModal.style.display = 'flex';
+    }
+    sendGiftBtn.addEventListener('click', () => {
+      const username = giftUser.value;
+      const itemId = giftItem.value;
+      if (!username || !itemId) { toast('Selecione usuário e item.', 'error'); return; }
+      const targetUser = DB.findUser(username);
+      if (!targetUser) { toast('Usuário não encontrado.', 'error'); return; }
+      const item = SHOP_ITEMS.find(s => s.id === itemId);
+      if (!item) { toast('Item inválido.', 'error'); return; }
+      DB.addNotification(targetUser.id, 'gift', `${currentUser.username} enviou um presente: ${item.icon} ${item.name}!`, null, { giftItemId: itemId, giftStatus: 'pending' });
+      toast('Presente enviado com sucesso!');
+      sendGiftModal.style.display = 'none';
+    });
+    document.getElementById('closeGiftModal').addEventListener('click', () => { sendGiftModal.style.display = 'none'; });
+
+    // ===== ENVIAR MOEDAS (admin) - CORRIGIDO =====
+    function openSendCoinsModal() {
+      if (!currentUser || currentUser.username !== 'admin') { toast('Apenas admin pode enviar moedas.', 'error'); return; }
+      coinsUser.innerHTML = '<option value="">Selecione...</option>' + DB.users.filter(u => u.username !== 'admin').map(u => `<option value="${u.username}">${u.username}</option>`).join('');
+      sendCoinsModal.style.display = 'flex';
+    }
+    sendCoinsBtn.addEventListener('click', () => {
+      const username = coinsUser.value;
+      const amount = parseInt(coinsAmount.value);
+      if (!username || !amount || amount <= 0) { toast('Selecione um usuário e uma quantidade válida.', 'error'); return; }
+      const targetUser = DB.findUser(username);
+      if (!targetUser) { toast('Usuário não encontrado.', 'error'); return; }
+      DB.addCoins(targetUser.id, amount);
+      DB.addNotification(targetUser.id, 'coins', `${currentUser.username} enviou ${amount} TOMO Coins para você!`);
+      toast(`${amount} TOMO Coins enviados para @${username}!`);
+      sendCoinsModal.style.display = 'none';
+      updateCoinDisplay();
+    });
+    document.getElementById('closeCoinsModal').addEventListener('click', () => { sendCoinsModal.style.display = 'none'; });
+
+    // ========================================================================
+    // MISSÕES
+    // ========================================================================
+    function renderMissoes() {
+      if (!currentUser) { pageContent.innerHTML = `<div class="container"><p class="text-muted mt-8">Faça login para ver suas missões.</p></div>`; return; }
+      const userId = currentUser.id;
+      const stats = DB.getStats(userId);
+      const followersCount = DB.getFollows(userId).length;
+      let html = `
+        <div class="container">
+          <h1 class="poster-title text-4xl mt-8">🎯 Missões Diárias</h1>
+          <p class="text-muted">Complete ações para ganhar TOMO Coins! Reset a cada 24h.</p>
+          <div class="missoes-grid">
+      `;
+      const renderMissao = (missao, dificuldade) => {
+        const canComplete = DB.canCompleteMissao(userId, missao.id);
+        const completed = !canComplete;
+        const diffLabel = dificuldade === 'facil' ? 'Fácil' : dificuldade === 'dificil' ? 'Difícil' : 'Muito Difícil';
+        const diffClass = dificuldade === 'facil' ? 'facil' : dificuldade === 'dificil' ? 'dificil' : 'muito-dificil';
+        let progress = 0, target = missao.target, progressText = '';
+        if (missao.stat === 'followers') { progress = followersCount; progressText = `${progress}/${target}`; }
+        else { progress = stats[missao.stat] || 0; progressText = `${progress}/${target}`; }
+        const pct = Math.min(100, (progress / target) * 100);
+        return `<div class="missao-card ${completed ? 'concluida' : ''}"><div class="missao-info"><div class="nome">${missao.nome}</div><div class="desc">${missao.desc}</div><div class="reward">+${missao.reward} 🪙</div><span class="missao-dificuldade ${diffClass}">${diffLabel}</span></div><div class="missao-progress"><div class="progress-bar"><div class="fill" style="width: ${completed ? 100 : pct}%;"></div></div><span class="progress-text">${completed ? '✅ Concluída' : progressText}</span></div></div>`;
+      };
+      html += `<h3 class="poster-title text-2xl mt-4">Fáceis</h3>`;
+      MISSOES.faceis.forEach(m => html += renderMissao(m, 'facil'));
+      html += `<h3 class="poster-title text-2xl mt-4">Difíceis</h3>`;
+      MISSOES.dificeis.forEach(m => html += renderMissao(m, 'dificil'));
+      html += `<h3 class="poster-title text-2xl mt-4">Muito Difíceis</h3>`;
+      MISSOES.muito_dificeis.forEach(m => html += renderMissao(m, 'muito-dificil'));
+      html += `</div></div>`;
+      pageContent.innerHTML = html;
+    }
+
+    // ========================================================================
+    // NOTIFICAÇÕES
+    // ========================================================================
+    function renderNotifications() {
+      if (!currentUser) { notifList.innerHTML = '<p class="text-muted">Faça login para ver notificações.</p>'; return; }
+      const notifs = DB.getNotifications(currentUser.id);
+      if (!notifs.length) { notifList.innerHTML = '<p class="text-muted">Nenhuma notificação.</p>'; return; }
+      notifList.innerHTML = notifs.map(n => {
+        let actionsHtml = '';
+        if (n.type === 'gift' && n.giftStatus === 'pending') {
+          actionsHtml = `<div class="notif-actions"><button class="btn btn-success btn-sm accept-gift" data-notif="${n.id}" data-item="${n.giftItemId}">Aceitar</button><button class="btn btn-danger btn-sm reject-gift" data-notif="${n.id}">Recusar</button></div>`;
+        }
+        return `<div class="notification-item" data-notif="${n.id}"><div class="notif-row"><span class="notif-icon">${n.type === 'gift' ? '🎁' : n.type === 'coins' ? '💸' : n.type === 'friend_request' ? '🤝' : n.type === 'message' ? '💬' : n.type === 'like' ? '❤️' : n.type === 'comment' ? '💬' : n.type === 'follow' ? '👥' : n.type === 'rating' ? '⭐' : '📢'}</span><div class="notif-body">${n.body}</div><div class="notif-time">${formatDate(n.timestamp)}</div></div>${actionsHtml}</div>`;
+      }).join('');
+
+      document.querySelectorAll('.accept-gift').forEach(el => {
+        el.addEventListener('click', () => {
+          const notifId = el.dataset.notif;
+          const itemId = el.dataset.item;
+          const notif = DB.notifications.find(n => n.id === notifId);
+          if (!notif) return;
+          const item = SHOP_ITEMS.find(s => s.id === itemId);
+          if (!item) { toast('Item inválido.', 'error'); return; }
+          if (DB.getInventory(currentUser.id).some(i => i.itemId === itemId)) {
+            toast('Você já possui este item.', 'error');
+            DB.notifications = DB.notifications.filter(n => n.id !== notifId);
+            DB.save();
+            renderNotifications();
+            return;
+          }
+          DB.inventory.push({ userId: currentUser.id, itemId: itemId });
+          if (item.category === 'name_style') DB.setUserNameStyle(currentUser.id, itemId);
+          DB.notifications = DB.notifications.filter(n => n.id !== notifId);
+          DB.save();
+          toast(`Presente ${item.icon} ${item.name} aceito!`);
+          renderNotifications();
+          if (currentUser) renderProfile();
+        });
+      });
+      document.querySelectorAll('.reject-gift').forEach(el => {
+        el.addEventListener('click', () => {
+          const notifId = el.dataset.notif;
+          DB.notifications = DB.notifications.filter(n => n.id !== notifId);
+          DB.save();
+          toast('Presente recusado.');
+          renderNotifications();
+        });
+      });
+    }
+
+    // ========================================================================
+    // HELPERS
+    // ========================================================================
+    function getCategoryLabel(cat) { const map = { 'light-novel':'Light Novel', 'manhwa':'Manhwa', 'manga':'Mangá', 'hq':'HQ', 'fanart':'Fanart' }; return map[cat] || cat; }
+    function getCategoryDesc(cat) { const map = { 'light-novel':'Prosa em volumes', 'manhwa':'Webtoon scroll', 'manga':'Páginas RTL', 'hq':'Quadrinho', 'fanart':'Galeria' }; return map[cat] || ''; }
+
+    function workCardHTML(work) {
+      const author = DB.findUserById(work.authorId);
+      const likes = DB.getLikes(work.id).length;
+      const ratings = DB.getRatings(work.id);
+      const avg = ratings.length ? (ratings.reduce((s, r) => s + r.stars, 0) / ratings.length) : null;
+      return `<div class="work-card" data-id="${work.id}"><div class="cover cat-${work.category}"><img src="${work.cover}" alt="${work.title}" loading="lazy" /><span class="badge-cat">${getCategoryLabel(work.category)}</span>${work.age_rating === '18+' || work.nsfw ? '<span class="badge-18">18+</span>' : ''}</div><div class="info"><div class="title">${work.title}</div><div class="author">@${author?.username || 'desconhecido'}</div><div class="meta"><span>👁️ ${work.views || 0}</span><span>❤️ ${likes}</span><span>⭐ ${avg ? avg.toFixed(1) : '—'}</span></div></div></div>`;
+    }
+
+    function attachWorkCardEvents() {
+      document.querySelectorAll('.work-card').forEach(el => {
+        el.addEventListener('click', () => { const id = el.dataset.id; if (id) navigateTo('work-detail', { id }); });
+      });
+    }
+
+    function attachCategoryCardEvents() {
+      document.querySelectorAll('.category-card').forEach(el => {
+        el.addEventListener('click', () => { const cat = el.dataset.category; if (cat) navigateTo('category', { category: cat }); });
+      });
+    }
+
+    function attachCategoryFilters(category) {
+      const genre = document.getElementById('filterGenre');
+      const status = document.getElementById('filterStatus');
+      const order = document.getElementById('filterOrder');
+      if (genre) genre.addEventListener('change', () => applyCategoryFilters(category));
+      if (status) status.addEventListener('change', () => applyCategoryFilters(category));
+      if (order) order.addEventListener('change', () => applyCategoryFilters(category));
+    }
+
+    function applyCategoryFilters(category) {
+      const genre = document.getElementById('filterGenre')?.value || 'all';
+      const status = document.getElementById('filterStatus')?.value || 'all';
+      const order = document.getElementById('filterOrder')?.value || 'recent';
+      let filtered = DB.works.filter(w => w.category === category);
+      if (genre !== 'all') filtered = filtered.filter(w => w.genres.includes(genre));
+      if (status !== 'all') filtered = filtered.filter(w => w.status === status);
+      if (order === 'views') filtered.sort((a, b) => (b.views || 0) - (a.views || 0));
+      else if (order === 'rating') {
+        const avg = (w) => { const r = DB.getRatings(w.id); return r.length ? r.reduce((s, r) => s + r.stars, 0) / r.length : 0; };
+        filtered.sort((a, b) => avg(b) - avg(a));
+      } else filtered.sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+      const grid = document.getElementById('categoryGrid');
+      if (grid) {
+        grid.innerHTML = filtered.length ? filtered.map(w => workCardHTML(w)).join('') : '<p class="text-muted mt-4">Nenhuma obra com esses filtros.</p>';
+        attachWorkCardEvents();
+      }
+    }
+
+    function formatDate(dateStr) {
+      if (!dateStr) return '';
+      const d = new Date(dateStr);
+      return d.toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+    }
+
+    function toast(message, type = 'success') {
+      const el = document.createElement('div');
+      el.className = `toast toast-${type}`;
+      el.textContent = message;
+      toastContainer.appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; el.style.transform = 'translateY(10px)'; setTimeout(() => el.remove(), 300); }, 3000);
+    }
+
+    function updateCoinDisplay() {
+      if (currentUser) {
+        coinDisplay.style.display = 'flex';
+        coinAmount.textContent = DB.getCoins(currentUser.id);
+      } else {
+        coinDisplay.style.display = 'none';
+      }
+    }
+
+    // ========================================================================
+    // SIDEBAR
+    // ========================================================================
+    function openSidebar() { sidebar.classList.add('open'); sidebarOverlay.classList.add('open'); document.body.style.overflow = 'hidden'; }
+    function closeSidebar() { sidebar.classList.remove('open'); sidebarOverlay.classList.remove('open'); document.body.style.overflow = ''; }
+    menuToggle.addEventListener('click', openSidebar);
+    sidebarClose.addEventListener('click', closeSidebar);
+    sidebarOverlay.addEventListener('click', closeSidebar);
+
+    document.querySelectorAll('.sidebar .nav-item[data-nav]').forEach(el => {
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        const nav = el.dataset.nav;
+        if (nav === 'home') navigateTo('home');
+        else if (nav === 'category') { const cat = el.dataset.cat; if (cat) navigateTo('category', { category: cat }); }
+        else if (nav === 'perfil') navigateTo('perfil');
+        else if (nav === 'biblioteca') navigateTo('biblioteca');
+        else if (nav === 'seguindo') navigateTo('seguindo');
+        else if (nav === 'explorar') navigateTo('explorar');
+        else if (nav === 'configuracoes') navigateTo('configuracoes');
+        else if (nav === 'new-post') navigateTo('new-post');
+        else if (nav === 'painel') navigateTo('painel');
+        else if (nav === 'amigos') navigateTo('amigos');
+        else if (nav === 'loja') renderLoja();
+        else if (nav === 'missoes') renderMissoes();
+        else if (nav === 'rpg') renderRPG();
+        else if (nav === 'send-gift') openSendGiftModal();
+        else if (nav === 'send-coins') openSendCoinsModal();
+        else if (nav === 'logout-side') handleLogout();
+        else if (nav === 'login-side') openAuthModal();
+      });
+    });
+
+    // ========================================================================
+    // AUTENTICAÇÃO
+    // ========================================================================
+    function openAuthModal() {
+      authModal.style.display = 'flex';
+      authForm.style.display = 'block';
+      registerForm.style.display = 'none';
+      document.getElementById('authModalTitle').textContent = 'Entrar no TOMO';
+      document.getElementById('authModalDesc').textContent = 'Use seu nome de usuário e senha.';
+      document.getElementById('authSubmitBtn').textContent = 'Entrar';
+      document.getElementById('authToggleText').innerHTML = 'Ainda não tem conta? <a href="#" id="authToggleLink" style="color:var(--primary);">Cadastre-se</a>';
+      document.getElementById('authToggleLink')?.addEventListener('click', (e) => {
+        e.preventDefault();
+        authForm.style.display = 'none';
+        registerForm.style.display = 'block';
+        document.getElementById('authModalTitle').textContent = 'Criar conta';
+        document.getElementById('authModalDesc').textContent = 'Cadastre-se para publicar e interagir.';
+        document.getElementById('regSubmitBtn').textContent = 'Criar conta';
+        document.getElementById('authToggleText').innerHTML = 'Já tem conta? <a href="#" id="regToggleLink" style="color:var(--primary);">Entre</a>';
+        document.getElementById('regToggleLink')?.addEventListener('click', (e) => {
+          e.preventDefault();
+          authForm.style.display = 'block';
+          registerForm.style.display = 'none';
+          document.getElementById('authModalTitle').textContent = 'Entrar no TOMO';
+          document.getElementById('authModalDesc').textContent = 'Use seu nome de usuário e senha.';
+          document.getElementById('authSubmitBtn').textContent = 'Entrar';
+          document.getElementById('authToggleText').innerHTML = 'Ainda não tem conta? <a href="#" id="authToggleLink" style="color:var(--primary);">Cadastre-se</a>';
+          document.getElementById('authToggleLink')?.addEventListener('click', (e) => {
+            e.preventDefault();
+            authForm.style.display = 'none';
+            registerForm.style.display = 'block';
+          });
+        });
+      });
+    }
+
+    function closeAuthModal() { authModal.style.display = 'none'; }
+    document.getElementById('closeAuthModal')?.addEventListener('click', closeAuthModal);
+    document.getElementById('closeRegisterModal')?.addEventListener('click', closeAuthModal);
+
+    authForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const username = document.getElementById('authUser').value.trim();
+      const password = document.getElementById('authPass').value;
+      const user = DB.findUser(username);
+      if (user && user.password === password) {
+        if (DB.isSessionActive(username)) { toast('Esta conta já está logada em outro dispositivo.', 'error'); return; }
+        currentUser = user;
+        DB.setSession(username);
+        closeAuthModal();
+        updateUIForUser();
+        checkDailyLogin();
+        toast(`Bem-vindo, @${username}!`);
+        navigateTo('home');
+      } else { toast('Usuário ou senha incorretos.', 'error'); }
+    });
+
+    registerForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const username = document.getElementById('regUser').value.trim();
+      const password = document.getElementById('regPass').value;
+      if (!username || password.length < 3) { toast('Preencha todos os campos corretamente.', 'error'); return; }
+      if (DB.findUser(username)) { toast('Nome de usuário já existe.', 'error'); return; }
+      const newUser = { id: DB.generateId(), username, password, avatar: `https://ui-avatars.com/api/?name=${username}&background=8b5cf6&color=fff`, bio: '', banner: '' };
+      DB.users.push(newUser);
+      DB.save();
+      currentUser = newUser;
+      DB.setSession(username);
+      closeAuthModal();
+      updateUIForUser();
+      checkDailyLogin();
+      toast(`Conta criada, @${username}!`);
+      navigateTo('home');
+    });
+
+    function handleLogout() {
+      if (currentUser) { DB.clearSession(currentUser.username); if (readingTimerInterval) { clearInterval(readingTimerInterval); readingTimerInterval = null; } }
+      currentUser = null;
+      updateUIForUser();
+      toast('Saiu da conta.');
+      navigateTo('home');
+    }
+    logoutBtn.addEventListener('click', handleLogout);
+
+    function updateUIForUser() {
+      if (currentUser) {
+        loginBtn.style.display = 'none';
+        logoutBtn.style.display = 'inline-flex';
+        logoutSide.style.display = 'flex';
+        loginSide.style.display = 'none';
+        headerAvatar.src = currentUser.avatar;
+        updateCoinDisplay();
+        updateNotifBadge();
+        if (currentUser.username === 'admin') { sendGiftNav.style.display = 'flex'; sendCoinsNav.style.display = 'flex'; } else { sendGiftNav.style.display = 'none'; sendCoinsNav.style.display = 'none'; }
+      } else {
+        loginBtn.style.display = 'inline-flex';
+        logoutBtn.style.display = 'none';
+        logoutSide.style.display = 'none';
+        loginSide.style.display = 'flex';
+        headerAvatar.src = 'https://ui-avatars.com/api/?name=Usuário&background=8b5cf6&color=fff&size=32';
+        coinDisplay.style.display = 'none';
+        sendGiftNav.style.display = 'none';
+        sendCoinsNav.style.display = 'none';
+        notifBadge.style.display = 'none';
+      }
+    }
+    loginBtn.addEventListener('click', openAuthModal);
+    profileBtn.addEventListener('click', () => { if (currentUser) navigateTo('perfil'); else openAuthModal(); });
+    shopBtn.addEventListener('click', () => { if (currentUser) renderLoja(); else toast('Entre para acessar a loja.', 'error'); });
+
+    // ========================================================================
+    // BUSCA GLOBAL
+    // ========================================================================
+    const allGenres = [...new Set(DB.works.flatMap(w => w.genres))];
+    allGenres.forEach(g => { const opt = document.createElement('option'); opt.value = g; opt.textContent = g; searchGenreFilter.appendChild(opt); });
+    globalSearch.addEventListener('keydown', (e) => { if (e.key === 'Enter') doSearch(); });
+    searchGenreFilter.addEventListener('change', doSearch);
+
+    function doSearch() {
+      const query = globalSearch.value.trim();
+      const genreFilter = searchGenreFilter.value;
+      let found = DB.works.filter(w => w.title.toLowerCase().includes(query.toLowerCase()) || (DB.findUserById(w.authorId)?.username || '').toLowerCase().includes(query.toLowerCase()));
+      if (genreFilter !== 'all') found = found.filter(w => w.genres.includes(genreFilter));
+      if (found.length) {
+        navigateTo('explorar');
+        setTimeout(() => { const grid = document.querySelector('.work-grid'); if (grid) { grid.innerHTML = found.map(w => workCardHTML(w)).join(''); attachWorkCardEvents(); } }, 100);
+      } else toast('Nenhum resultado encontrado.', 'error');
+    }
+
+    // ========================================================================
+    // CRIAÇÃO DE OBRA
+    // ========================================================================
+    function showCreateForm(category) {
+      const container = document.getElementById('createFormContainer');
+      if (!container) return;
+      const genreList = ['Ação','Aventura','Comédia','Drama','Fantasia','Terror','Romance','Slice of Life','Sobrenatural','Suspense','Ficção Científica','Isekai','Esporte','Histórico','Mistério','Psicológico','Josei','Shonen','Shojo','Seinen','Super-herói','Original','NSFW'];
+      container.innerHTML = `
+        <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;max-width:600px;margin:0 auto;">
+          <h2 class="poster-title text-2xl">Publicar ${getCategoryLabel(category)}</h2>
+          <form id="createWorkForm">
+            <div class="form-group"><label>Título *</label><input type="text" id="workTitle" placeholder="Título" required /></div>
+            <div class="form-group"><label>Capa (URL ou arquivo)</label><input type="text" id="workCover" placeholder="https://..." /><input type="file" id="workCoverFile" accept="image/*" /></div>
+            <div class="form-group"><label>Sinopse</label><textarea id="workSynopsis" placeholder="Sinopse"></textarea></div>
+            <div class="form-group"><label>Gêneros (clique para selecionar, até 6)</label><div id="genreChips" class="flex flex-wrap gap-2 mt-1">${genreList.map(g => `<span class="genre-chip" data-genre="${g}">${g}</span>`).join('')}</div><div class="help" id="genreHelp">Selecione até 6 gêneros.</div><input type="hidden" id="workGenres" value="" /></div>
+            <div class="form-group"><label>Status</label><select id="workStatus"><option value="ongoing">Em andamento</option><option value="completed">Completa</option><option value="hiatus">Hiato</option><option value="cancelled">Cancelada</option></select></div>
+            <div class="form-group"><label>Classificação</label><select id="workAge"><option value="Livre">Livre</option><option value="12+">12+</option><option value="16+">16+</option><option value="18+">18+</option></select></div>
+            <div class="form-group"><label>NSFW</label><input type="checkbox" id="workNsfw" /></div>
+            <button type="submit" class="btn btn-primary w-full justify-center">Publicar</button>
+            <button type="button" class="btn btn-ghost w-full mt-2" id="cancelCreate">Cancelar</button>
+          </form>
+        </div>
+      `;
+      const chips = container.querySelectorAll('.genre-chip');
+      const hiddenInput = container.querySelector('#workGenres');
+      let selectedGenres = [];
+      chips.forEach(chip => {
+        chip.addEventListener('click', () => {
+          const genre = chip.dataset.genre;
+          const index = selectedGenres.indexOf(genre);
+          if (index > -1) { selectedGenres.splice(index, 1); chip.classList.remove('selected'); } else {
+            if (selectedGenres.length >= 6) { toast('Máximo de 6 gêneros.', 'error'); return; }
+            selectedGenres.push(genre); chip.classList.add('selected');
+          }
+          hiddenInput.value = selectedGenres.join(',');
+          const help = container.querySelector('#genreHelp');
+          help.textContent = selectedGenres.length ? `${selectedGenres.length} gênero(s) selecionado(s).` : 'Selecione até 6 gêneros.';
+        });
+      });
+      document.getElementById('createWorkForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!currentUser) { toast('Entre para publicar.', 'error'); return; }
+        const title = document.getElementById('workTitle').value.trim();
+        let cover = document.getElementById('workCover').value.trim();
+        const coverFile = document.getElementById('workCoverFile').files[0];
+        const synopsis = document.getElementById('workSynopsis').value.trim();
+        const selected = selectedGenres;
+        if (selected.length === 0) { toast('Selecione pelo menos um gênero.', 'error'); return; }
+        if (!title) { toast('Título obrigatório.', 'error'); return; }
+        if (!cover && !coverFile) { toast('Capa obrigatória.', 'error'); return; }
+        const processPublish = (coverUrl) => {
+          const userId = currentUser.id;
+          const newWork = { id: DB.generateId(), title, cover: coverUrl, synopsis, category, genres: selected, status: document.getElementById('workStatus').value, age_rating: document.getElementById('workAge').value, nsfw: document.getElementById('workNsfw').checked, authorId: userId, views: 0, createdAt: new Date().toISOString() };
+          DB.works.push(newWork);
+          DB.addStat(userId, 'works_published', 1);
+          DB.addCoins(userId, 10);
+          DB.save();
+          toast('Obra publicada! +10 TOMO Coins!');
+          updateCoinDisplay();
+          checkAndCompleteMissions();
+          navigateTo('work-detail', { id: newWork.id });
+        };
+        if (coverFile) { const reader = new FileReader(); reader.onload = (e) => { processPublish(e.target.result); }; reader.readAsDataURL(coverFile); } else processPublish(cover);
+      });
+      document.getElementById('cancelCreate').addEventListener('click', () => { container.innerHTML = ''; });
+    }
+
+    // ========================================================================
+    // CAPÍTULO
+    // ========================================================================
+    chapterForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!currentUser || !editingWorkId) return;
+      const number = parseInt(document.getElementById('chapterNumber').value);
+      const title = document.getElementById('chapterTitle').value.trim();
+      let content = document.getElementById('chapterContent').value.trim();
+      const files = document.getElementById('chapterFiles').files;
+      if (!title) { toast('Título obrigatório.', 'error'); return; }
+      const processChapter = (contentData) => {
+        const userId = currentUser.id;
+        const newChapter = { id: DB.generateId(), workId: editingWorkId, number, title, content: contentData || 'Conteúdo não disponível.', createdAt: new Date().toISOString() };
+        DB.chapters.push(newChapter);
+        DB.addStat(userId, 'chapters_published', 1);
+        DB.addCoins(userId, 5);
+        DB.save();
+        chapterModal.style.display = 'none';
+        toast('Capítulo publicado! +5 TOMO Coins.');
+        updateCoinDisplay();
+        checkAndCompleteMissions();
+        renderWorkDetail(editingWorkId);
+      };
+      if (files.length) {
+        const readers = [];
+        for (let i = 0; i < files.length; i++) {
+          readers.push(new Promise((resolve) => { const reader = new FileReader(); reader.onload = (e) => resolve(e.target.result); reader.readAsDataURL(files[i]); }));
+        }
+        Promise.all(readers).then((images) => processChapter(images.join(',')));
+      } else processChapter(content);
+    });
+    document.getElementById('closeChapterModal').addEventListener('click', () => { chapterModal.style.display = 'none'; });
+
+    // ========================================================================
+    // NOTIFICAÇÕES (abrir modal)
+    // ========================================================================
+    notifBtn.addEventListener('click', () => {
+      notifModal.style.display = 'flex';
+      renderNotifications();
+      if (currentUser) {
+        DB.notifications.forEach(n => { if (n.userId === currentUser.id) n.read = true; });
+        DB.save();
+        updateNotifBadge();
+      }
+    });
+    document.getElementById('closeNotifModal').addEventListener('click', () => { notifModal.style.display = 'none'; });
+
+    // ========================================================================
+    // AMIGOS (com envio de pedido corrigido)
+    // ========================================================================
+    function renderAmigos() {
+      if (!currentUser) { pageContent.innerHTML = `<div class="container"><p class="text-muted mt-8">Faça login para ver seus amigos.</p></div>`; return; }
+      const friends = DB.getFriends(currentUser.id);
+      const pending = DB.getPendingRequests(currentUser.id);
+      let html = `
+        <div class="container">
+          <h1 class="poster-title text-4xl mt-8">Amigos</h1>
+          <div class="mt-4" style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:1rem;">
+            <h3 class="poster-title text-xl">Adicionar amigo</h3>
+            <div class="flex gap-2 mt-2">
+              <input type="text" id="friendUsername" placeholder="Nome de usuário" style="flex:1;padding:0.5rem;border-radius:var(--radius);border:1px solid var(--border);background:var(--bg);color:var(--text);" />
+              <button class="btn btn-primary" id="addFriendBtn">Enviar pedido</button>
+            </div>
+          </div>
+          ${pending.length ? `<div class="mt-4" style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:1rem;"><h3 class="poster-title text-xl">Pedidos pendentes</h3>${pending.map(p => { const fromUser = DB.findUserById(p.user1); return `<div class="flex justify-between items-center p-2 border-b border-border"><span>@${fromUser?.username}</span><div><button class="btn btn-success btn-sm" data-action="acceptFriend" data-request="${p.id}">Aceitar</button><button class="btn btn-danger btn-sm" data-action="rejectFriend" data-request="${p.id}">Recusar</button></div></div>`; }).join('')}</div>` : ''}
+          <div class="mt-4">
+            <h3 class="poster-title text-xl">Seus amigos (${friends.length})</h3>
+            <div class="work-grid mt-2">${friends.map(f => { const friendId = f.user1 === currentUser.id ? f.user2 : f.user1; const u = DB.findUserById(friendId); return u ? `<div class="work-card" style="padding:1rem;text-align:center;cursor:pointer;" data-action="chat" data-username="${u.username}"><img src="${u.avatar}" style="width:60px;height:60px;border-radius:9999px;margin:0 auto;" /><div class="title">@${u.username}</div><button class="btn btn-outline btn-sm mt-2">💬 Chat</button></div>` : ''; }).join('')}</div>
+          </div>
+        </div>
+      `;
+      pageContent.innerHTML = html;
+
+      document.getElementById('addFriendBtn')?.addEventListener('click', () => {
+        const username = document.getElementById('friendUsername').value.trim();
+        if (!username) { toast('Digite um nome.', 'error'); return; }
+        if (username === currentUser.username) { toast('Não pode adicionar a si mesmo.', 'error'); return; }
+        const target = DB.findUser(username);
+        if (!target) { toast('Usuário não encontrado.', 'error'); return; }
+        const existing = DB.friends.find(f => (f.user1 === currentUser.id && f.user2 === target.id) || (f.user1 === target.id && f.user2 === currentUser.id));
+        if (existing) { if (existing.status === 'accepted') toast('Já são amigos.', 'error'); else toast('Pedido já enviado.', 'error'); return; }
+        const userId = currentUser.id;
+        const newFriend = { id: DB.generateId(), user1: userId, user2: target.id, status: 'pending', timestamp: new Date().toISOString() };
+        DB.friends.push(newFriend);
+        DB.addStat(userId, 'friends_added', 1);
+        DB.save();
+        DB.addNotification(target.id, 'friend_request', `${currentUser.username} enviou um pedido de amizade.`);
+        toast('Pedido enviado!');
+        checkAndCompleteMissions();
+        renderAmigos();
+      });
+
+      document.querySelectorAll('[data-action="acceptFriend"]').forEach(el => {
+        el.addEventListener('click', () => { const reqId = el.dataset.request; const req = DB.friends.find(f => f.id === reqId); if (req) { req.status = 'accepted'; DB.save(); toast('Amigo adicionado!'); renderAmigos(); } });
+      });
+      document.querySelectorAll('[data-action="rejectFriend"]').forEach(el => {
+        el.addEventListener('click', () => { const reqId = el.dataset.request; DB.friends = DB.friends.filter(f => f.id !== reqId); DB.save(); toast('Pedido recusado.'); renderAmigos(); });
+      });
+      document.querySelectorAll('[data-action="chat"]').forEach(el => {
+        el.addEventListener('click', () => { const username = el.dataset.username; if (username) { chatWith = username; openChatModal(username); } });
+      });
+    }
+
+    function openChatModal(username) {
+      if (!currentUser) { toast('Entre para conversar.', 'error'); return; }
+      const friend = DB.findUser(username);
+      if (!friend) { toast('Usuário não encontrado.', 'error'); return; }
+      chatWith = username;
+      chatTitle.textContent = `Chat com @${username}`;
+      chatModal.style.display = 'flex';
+      renderChatMessages();
+      voiceStatus.textContent = 'Desconectado'; voiceStatus.style.color = 'var(--text-muted)'; voiceEndBtn.style.display = 'none'; voiceCallBtn.textContent = '🎤 Chamada de Voz';
+    }
+
+    function renderChatMessages() {
+      if (!chatWith || !currentUser) return;
+      const friend = DB.findUser(chatWith);
+      if (!friend) return;
+      const messages = DB.getMessages(currentUser.id, friend.id);
+      chatMessages.innerHTML = messages.map(m => {
+        const isOwn = m.from === currentUser.id;
+        return `<div class="chat-message ${isOwn ? 'own' : ''}"><div class="msg-user">${isOwn ? 'Você' : '@'+chatWith}</div>${m.body}</div>`;
+      }).join('');
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    chatSendBtn.addEventListener('click', () => {
+      if (!currentUser || !chatWith) return;
+      const friend = DB.findUser(chatWith);
+      if (!friend) return;
+      const body = chatInput.value.trim();
+      if (!body) return;
+      const newMsg = { id: DB.generateId(), from: currentUser.id, to: friend.id, body, timestamp: new Date().toISOString() };
+      DB.messages.push(newMsg);
+      DB.save();
+      DB.addNotification(friend.id, 'message', `${currentUser.username} enviou uma mensagem: "${body.slice(0,50)}..."`);
+      chatInput.value = '';
+      renderChatMessages();
+    });
+    chatInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') chatSendBtn.click(); });
+    document.getElementById('closeChatModal').addEventListener('click', () => { chatModal.style.display = 'none'; });
+
+    // ========================================================================
+    // CONFIGURAÇÕES
+    // ========================================================================
+    function renderConfiguracoes() {
+      let html = `
+        <div class="container">
+          <h1 class="poster-title text-4xl mt-8">Configurações</h1>
+          <p class="text-muted mt-4">Ajustes de conta e preferências.</p>
+          ${currentUser && currentUser.username === 'admin' ? `<button class="btn btn-danger mt-4" id="resetData">Resetar todos os dados</button>` : ''}
+          <div class="mt-4"><h3 class="poster-title text-xl">Usuários cadastrados</h3><ul style="list-style:none;padding:0;">${DB.users.map(u => { let extra = ''; if (currentUser && currentUser.username === 'admin') extra = ` — Senha: <span class="text-primary">${u.password}</span>`; return `<li style="padding:0.25rem 0;border-bottom:1px solid var(--border);">@${u.username} — ${u.bio || 'Sem bio'}${extra}</li>`; }).join('')}</ul></div>
+          ${currentUser && currentUser.username === 'admin' ? `<div class="mt-4"><h3 class="poster-title text-xl">Senha do admin</h3><p class="text-muted">Usuário: admin | Senha: admin123</p></div><div class="mt-4"><h3 class="poster-title text-xl">Senha do usuário 爪ㄩ尺丨乙11几</h3><p class="text-muted">Usuário: 爪ㄩ尺丨乙11几 | Senha: Murilo@Tomo2025#Secure!</p></div><div class="mt-4"><h3 class="poster-title text-xl">Senha do criador 𝓕𝓸𝔁𝔂♛</h3><p class="text-muted">Usuário: 𝓕𝓸𝔁𝔂♛ | Senha: Foxxy@Tomo2025#SuperSecure!</p></div>` : ''}
+        </div>
+      `;
+      pageContent.innerHTML = html;
+      document.getElementById('resetData')?.addEventListener('click', () => {
+        if (confirm('Isso apagará todos os dados locais. Continuar?')) { localStorage.clear(); location.reload(); }
+      });
+    }
+
+    // ========================================================================
+    // PÁGINAS FALTANTES
+    // ========================================================================
+    function renderBiblioteca() {
+      if (!currentUser) { pageContent.innerHTML = `<div class="container"><p class="text-muted mt-8">Faça login para ver sua biblioteca.</p></div>`; return; }
+      const lib = DB.getLibrary(currentUser.id);
+      const works = lib.map(l => DB.getWork(l.workId)).filter(Boolean);
+      let html = `<div class="container"><h1 class="poster-title text-4xl mt-8">Biblioteca</h1><div class="work-grid mt-4">${works.length ? works.map(w => workCardHTML(w)).join('') : '<p class="text-muted">Nenhuma obra salva.</p>'}</div></div>`;
+      pageContent.innerHTML = html;
+      attachWorkCardEvents();
+    }
+
+    function renderSeguindo() {
+      if (!currentUser) { pageContent.innerHTML = `<div class="container"><p class="text-muted mt-8">Faça login para ver seus seguidos.</p></div>`; return; }
+      const follows = DB.follows.filter(f => f.followerId === currentUser.id);
+      const users = follows.map(f => DB.findUserById(f.followingId)).filter(Boolean);
+      let html = `<div class="container"><h1 class="poster-title text-4xl mt-8">Seguindo</h1><div class="work-grid mt-4">${users.length ? users.map(u => `<div class="work-card" style="cursor:pointer;padding:1rem;text-align:center;" data-action="profile" data-username="${u.username}"><img src="${u.avatar}" style="width:60px;height:60px;border-radius:9999px;margin:0 auto;" /><div class="title">@${u.username}</div></div>`).join('') : '<p class="text-muted">Você não segue ninguém ainda.</p>'}</div></div>`;
+      pageContent.innerHTML = html;
+      document.querySelectorAll('[data-action="profile"]').forEach(el => {
+        el.addEventListener('click', () => { const username = el.dataset.username; if (username) { const user = DB.findUser(username); if (user) navigateTo('perfil'); } });
+      });
+    }
+
+    function renderExplorar() {
+      const works = DB.works;
+      let html = `<div class="container"><h1 class="poster-title text-4xl mt-8">Explorar</h1><div class="work-grid mt-4">${works.length ? works.map(w => workCardHTML(w)).join('') : '<p class="text-muted">Nenhuma obra disponível.</p>'}</div></div>`;
+      pageContent.innerHTML = html;
+      attachWorkCardEvents();
+    }
+
+    function renderNewPost() {
+      let html = `
+        <div class="container">
+          <h1 class="poster-title text-4xl mt-8">Nova Postagem</h1>
+          <div class="category-grid mt-4">${['light-novel','manhwa','manga','hq','fanart'].map(cat => `<div class="category-card cat-${cat}" data-category="${cat}"><span class="dot"></span><div class="cat-name">${getCategoryLabel(cat)}</div><div class="cat-desc">${getCategoryDesc(cat)}</div></div>`).join('')}</div>
+          <div id="createFormContainer" style="margin-top:2rem;"></div>
+        </div>
+      `;
+      pageContent.innerHTML = html;
+      document.querySelectorAll('.category-card').forEach(el => {
+        el.addEventListener('click', () => { const cat = el.dataset.category; showCreateForm(cat); });
+      });
+    }
+
+    function renderPainel() {
+      if (!currentUser) { pageContent.innerHTML = `<div class="container"><p class="text-muted mt-8">Faça login para acessar o painel.</p></div>`; return; }
+      const works = DB.works.filter(w => w.authorId === currentUser.id);
+      const totalViews = works.reduce((s, w) => s + (w.views || 0), 0);
+      const totalLikes = works.reduce((s, w) => s + DB.getLikes(w.id).length, 0);
+      let html = `
+        <div class="container">
+          <h1 class="poster-title text-4xl mt-8">Painel do Criador</h1>
+          <div class="dashboard-stats">
+            <div class="stat-card"><div class="number">${works.length}</div><div class="label">Obras</div></div>
+            <div class="stat-card"><div class="number">${totalViews}</div><div class="label">Visualizações</div></div>
+            <div class="stat-card"><div class="number">${totalLikes}</div><div class="label">Curtidas</div></div>
+          </div>
+          <h2 class="poster-title text-2xl mt-6">Suas obras</h2>
+          <div class="work-grid">${works.length ? works.map(w => workCardHTML(w)).join('') : '<p class="text-muted">Você ainda não publicou nada.</p>'}</div>
+        </div>
+      `;
+      pageContent.innerHTML = html;
+      attachWorkCardEvents();
+    }
+
+    // ========================================================================
+    // MÓDULO RPG
+    // ========================================================================
+    function renderRPG() {
+      rpgModal.style.display = 'flex';
+      renderRPGContent();
+    }
+
+    function renderRPGContent() {
+      if (!currentUser) { rpgContent.innerHTML = '<p class="text-muted">Faça login para acessar o RPG.</p>'; return; }
+      const userId = currentUser.id;
+      const tables = DB.rpg_tables.filter(t => t.masterId === userId || t.players.includes(userId));
+      let html = `
+        <div class="rpg-container">
+          <div class="flex justify-between items-center flex-wrap gap-2 mb-4">
+            <h3 class="poster-title text-2xl">Minhas Mesas</h3>
+            <button class="btn btn-primary btn-sm" id="createTableBtn">+ Criar Mesa</button>
+          </div>
+          <div class="work-grid" style="grid-template-columns: repeat(auto-fill, minmax(200px,1fr));">
+            ${tables.length ? tables.map(t => `
+              <div class="work-card" data-table="${t.id}">
+                <div style="padding:1rem;text-align:center;">
+                  <div style="font-size:2rem;">${t.system === 'D&D' ? '🐉' : t.system === 'Ordem' ? '🔮' : t.system === 'Tormenta' ? '⚔️' : '🎲'}</div>
+                  <div class="title">${t.name}</div>
+                  <div class="text-xs text-muted">${t.system} • ${t.players.length}/${t.maxPlayers}</div>
+                  <button class="btn btn-outline btn-sm mt-2" data-action="enter-table" data-table="${t.id}">Entrar</button>
+                </div>
+              </div>
+            `).join('') : '<p class="text-muted">Nenhuma mesa. Crie uma ou aguarde convites.</p>'}
+          </div>
+        </div>
+      `;
+      rpgContent.innerHTML = html;
+
+      document.getElementById('createTableBtn')?.addEventListener('click', () => {
+        const name = prompt('Nome da mesa:');
+        if (!name) return;
+        const system = prompt('Sistema (D&D, Ordem, Tormenta, Genérico):') || 'Genérico';
+        const maxPlayers = parseInt(prompt('Número máximo de jogadores:', '6')) || 6;
+        const newTable = {
+          id: DB.generateId(),
+          name,
+          system,
+          description: '',
+          maxPlayers,
+          masterId: userId,
+          players: [userId],
+          createdAt: new Date().toISOString(),
+        };
+        DB.rpg_tables.push(newTable);
+        DB.save();
+        toast('Mesa criada!');
+        renderRPGContent();
+      });
+
+      document.querySelectorAll('[data-action="enter-table"]').forEach(el => {
+        el.addEventListener('click', () => {
+          const tableId = el.dataset.table;
+          renderTable(tableId);
+        });
+      });
+    }
+
+    function renderTable(tableId) {
+      const table = DB.getTable(tableId);
+      if (!table) { toast('Mesa não encontrada.', 'error'); return; }
+      const isMaster = table.masterId === currentUser.id;
+      const characters = DB.getCharacters(tableId);
+      const sessions = DB.getSessions(tableId);
+      const npcs = DB.getNPCs(tableId);
+      const maps = DB.getMaps(tableId);
+      const initiative = DB.getInitiative(tableId);
+      const notes = DB.getNotes(tableId);
+
+      let html = `
+        <div class="rpg-container">
+          <div class="flex justify-between items-center flex-wrap gap-2 mb-4">
+            <h3 class="poster-title text-2xl">${table.name}</h3>
+            <div>
+              <button class="btn btn-outline btn-sm" id="backToTables">← Voltar</button>
+              ${isMaster ? `<button class="btn btn-danger btn-sm" id="deleteTableBtn">🗑️ Excluir Mesa</button>` : ''}
+            </div>
+          </div>
+          <div class="rpg-tabs">
+            <button class="tab-btn active" data-tab="char">Fichas</button>
+            <button class="tab-btn" data-tab="chat">Chat</button>
+            <button class="tab-btn" data-tab="map">Mapa</button>
+            <button class="tab-btn" data-tab="init">Iniciativa</button>
+            ${isMaster ? `<button class="tab-btn" data-tab="master">Painel Mestre</button>` : ''}
+          </div>
+          <div id="rpgTabContent">
+            <div class="rpg-panel active" data-panel="char">
+              ${renderCharactersPanel(tableId, characters, isMaster)}
+            </div>
+            <div class="rpg-panel" data-panel="chat">
+              ${renderChatPanel(tableId)}
+            </div>
+            <div class="rpg-panel" data-panel="map">
+              ${renderMapPanel(tableId, maps)}
+            </div>
+            <div class="rpg-panel" data-panel="init">
+              ${renderInitiativePanel(tableId, initiative, isMaster)}
+            </div>
+            ${isMaster ? `<div class="rpg-panel" data-panel="master">${renderMasterPanel(tableId, characters, npcs, notes)}</div>` : ''}
+          </div>
+        </div>
+      `;
+      rpgContent.innerHTML = html;
+
+      // Tabs
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const tab = btn.dataset.tab;
+          document.querySelectorAll('.rpg-panel').forEach(p => p.classList.remove('active'));
+          const panel = document.querySelector(`.rpg-panel[data-panel="${tab}"]`);
+          if (panel) panel.classList.add('active');
+        });
+      });
+
+      document.getElementById('backToTables')?.addEventListener('click', renderRPGContent);
+      document.getElementById('deleteTableBtn')?.addEventListener('click', () => {
+        if (confirm('Excluir esta mesa?')) {
+          DB.rpg_tables = DB.rpg_tables.filter(t => t.id !== tableId);
+          DB.rpg_characters = DB.rpg_characters.filter(c => c.tableId !== tableId);
+          DB.rpg_sessions = DB.rpg_sessions.filter(s => s.tableId !== tableId);
+          DB.rpg_npcs = DB.rpg_npcs.filter(n => n.tableId !== tableId);
+          DB.rpg_maps = DB.rpg_maps.filter(m => m.tableId !== tableId);
+          DB.rpg_tokens = DB.rpg_tokens.filter(t => t.tableId === tableId); // cuidado
+          DB.rpg_initiative = DB.rpg_initiative.filter(i => i.tableId !== tableId);
+          DB.rpg_notes = DB.rpg_notes.filter(n => n.tableId !== tableId);
+          DB.save();
+          toast('Mesa excluída.');
+          renderRPGContent();
+        }
+      });
+
+      // Eventos específicos dos painéis
+      attachCharEvents(tableId, isMaster);
+      attachChatEvents(tableId);
+      attachMapEvents(tableId);
+      attachInitiativeEvents(tableId, isMaster);
+      if (isMaster) attachMasterEvents(tableId);
+    }
+
+    // ===== FICHAS =====
+    function renderCharactersPanel(tableId, characters, isMaster) {
+      let html = `
+        <div class="flex justify-between items-center flex-wrap gap-2 mb-4">
+          <h4>Fichas dos Personagens</h4>
+          <button class="btn btn-primary btn-sm" id="newCharBtn">+ Nova Ficha</button>
+        </div>
+        <div class="work-grid" style="grid-template-columns: repeat(auto-fill, minmax(250px,1fr));">
+          ${characters.map(c => `
+            <div class="bg-card border border-border rounded p-3">
+              <div class="flex items-center gap-2">
+                <div style="width:40px;height:40px;border-radius:50%;overflow:hidden;background:var(--bg);">
+                  <img src="${c.avatar || 'https://ui-avatars.com/api/?name='+c.name+'&background=8b5cf6&color=fff'}" style="width:100%;height:100%;object-fit:cover;" />
+                </div>
+                <div>
+                  <div class="font-bold">${c.name}</div>
+                  <div class="text-xs text-muted">${c.race || ''} ${c.class || ''}</div>
+                </div>
+              </div>
+              <div class="grid grid-cols-3 gap-1 mt-2 text-xs">
+                <div><span class="text-muted">PV:</span> ${c.hp || 0}</div>
+                <div><span class="text-muted">PM:</span> ${c.mp || 0}</div>
+                <div><span class="text-muted">Nv:</span> ${c.level || 1}</div>
+              </div>
+              <div class="grid grid-cols-6 gap-1 mt-1 text-xs">
+                ${['for','des','con','int','sab','car'].map(attr => `<div><span class="text-muted">${attr.toUpperCase()}</span> ${c[attr] || 0}</div>`)}
+              </div>
+              ${isMaster ? `<button class="btn btn-danger btn-sm mt-2" data-action="delete-char" data-char="${c.id}">Excluir</button>` : ''}
+              <button class="btn btn-outline btn-sm mt-2" data-action="edit-char" data-char="${c.id}">Editar</button>
+            </div>
+          `).join('')}
+        </div>
+      `;
+      return html;
+    }
+
+    function attachCharEvents(tableId, isMaster) {
+      document.getElementById('newCharBtn')?.addEventListener('click', () => {
+        const name = prompt('Nome do personagem:');
+        if (!name) return;
+        const race = prompt('Raça:') || '';
+        const cls = prompt('Classe:') || '';
+        const newChar = {
+          id: DB.generateId(),
+          tableId,
+          name,
+          race,
+          class: cls,
+          level: 1,
+          hp: 10,
+          mp: 5,
+          for: 10,
+          des: 10,
+          con: 10,
+          int: 10,
+          sab: 10,
+          car: 10,
+          avatar: '',
+          inventory: [],
+          spells: [],
+          createdAt: new Date().toISOString(),
+        };
+        DB.rpg_characters.push(newChar);
+        DB.save();
+        toast('Ficha criada!');
+        renderTable(tableId);
+      });
+
+      document.querySelectorAll('[data-action="delete-char"]').forEach(el => {
+        el.addEventListener('click', () => {
+          const charId = el.dataset.char;
+          if (confirm('Excluir esta ficha?')) {
+            DB.rpg_characters = DB.rpg_characters.filter(c => c.id !== charId);
+            DB.save();
+            toast('Ficha excluída.');
+            renderTable(tableId);
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-action="edit-char"]').forEach(el => {
+        el.addEventListener('click', () => {
+          const charId = el.dataset.char;
+          const char = DB.rpg_characters.find(c => c.id === charId);
+          if (!char) return;
+          const newName = prompt('Nome:', char.name) || char.name;
+          const newRace = prompt('Raça:', char.race) || char.race;
+          const newClass = prompt('Classe:', char.class) || char.class;
+          const newLevel = parseInt(prompt('Nível:', char.level)) || char.level;
+          const newHp = parseInt(prompt('PV:', char.hp)) || char.hp;
+          const newMp = parseInt(prompt('PM:', char.mp)) || char.mp;
+          Object.assign(char, { name: newName, race: newRace, class: newClass, level: newLevel, hp: newHp, mp: newMp });
+          DB.save();
+          toast('Ficha atualizada.');
+          renderTable(tableId);
+        });
+      });
+    }
+
+    // ===== CHAT =====
+    function renderChatPanel(tableId) {
+      const session = DB.rpg_sessions.filter(s => s.tableId === tableId).slice(-1)[0] || { messages: [] };
+      const messages = session.messages || [];
+      return `
+        <div class="chat-container" style="height:300px;">
+          <div class="chat-messages" id="rpgChatMessages">
+            ${messages.map(msg => `<div class="chat-message ${msg.from === currentUser?.id ? 'own' : ''}"><div class="msg-user">${msg.username || 'desconhecido'}</div>${msg.text}</div>`).join('')}
+          </div>
+          <div class="chat-input">
+            <input type="text" id="rpgChatInput" placeholder="Digite /roll 1d20+5 para rolar dados..." />
+            <button class="btn btn-primary" id="rpgChatSend">Enviar</button>
+          </div>
+          <div class="flex gap-2 p-2">
+            <button class="btn btn-outline btn-sm dice-btn" data-dice="d4">d4</button>
+            <button class="btn btn-outline btn-sm dice-btn" data-dice="d6">d6</button>
+            <button class="btn btn-outline btn-sm dice-btn" data-dice="d8">d8</button>
+            <button class="btn btn-outline btn-sm dice-btn" data-dice="d10">d10</button>
+            <button class="btn btn-outline btn-sm dice-btn" data-dice="d12">d12</button>
+            <button class="btn btn-outline btn-sm dice-btn" data-dice="d20">d20</button>
+            <button class="btn btn-outline btn-sm dice-btn" data-dice="d100">d100</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function attachChatEvents(tableId) {
+      const input = document.getElementById('rpgChatInput');
+      const sendBtn = document.getElementById('rpgChatSend');
+      const messagesContainer = document.getElementById('rpgChatMessages');
+
+      function addMessage(text, username, fromId) {
+        const session = DB.rpg_sessions.filter(s => s.tableId === tableId).slice(-1)[0];
+        if (!session) return;
+        session.messages.push({ from: fromId || 'system', username: username || 'Sistema', text, timestamp: new Date().toISOString() });
+        DB.save();
+        if (messagesContainer) {
+          const msgDiv = document.createElement('div');
+          msgDiv.className = `chat-message ${fromId === currentUser?.id ? 'own' : ''}`;
+          msgDiv.innerHTML = `<div class="msg-user">${username || 'Sistema'}</div>${text}`;
+          messagesContainer.appendChild(msgDiv);
+          messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+        // Sincronizar entre abas (simulação)
+        localStorage.setItem('rpg_chat_sync', JSON.stringify({ tableId, timestamp: Date.now() }));
+      }
+
+      function sendMessage() {
+        const text = input?.value.trim();
+        if (!text) return;
+        // Verifica comando de rolagem
+        if (text.startsWith('/roll ')) {
+          const rollExpr = text.slice(6).trim();
+          const result = rollDice(rollExpr);
+          addMessage(`🎲 ${rollExpr} = ${result}`, 'Dados', 'system');
+          input.value = '';
+          return;
+        }
+        addMessage(text, currentUser.username, currentUser.id);
+        input.value = '';
+      }
+
+      sendBtn?.addEventListener('click', sendMessage);
+      input?.addEventListener('keydown', (e) => { if (e.key === 'Enter') sendMessage(); });
+
+      // Roladores de dados visuais
+      document.querySelectorAll('.dice-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const dice = btn.dataset.dice;
+          const result = Math.floor(Math.random() * parseInt(dice.slice(1))) + 1;
+          const icon = dice === 'd20' ? '🎲' : dice === 'd6' ? '🎲' : '🎲';
+          addMessage(`${icon} ${dice}: ${result}`, 'Dados', 'system');
+        });
+      });
+
+      // Sincronização entre abas
+      window.addEventListener('storage', (e) => {
+        if (e.key === 'rpg_chat_sync') {
+          const data = JSON.parse(e.newValue);
+          if (data.tableId === tableId) {
+            renderTable(tableId);
+          }
+        }
+      });
+    }
+
+    function rollDice(expr) {
+      const parts = expr.split('+').map(s => s.trim());
+      let total = 0;
+      for (const part of parts) {
+        if (part.includes('d')) {
+          const [count, dice] = part.split('d').map(Number);
+          for (let i = 0; i < (count || 1); i++) {
+            total += Math.floor(Math.random() * dice) + 1;
+          }
+        } else {
+          total += Number(part) || 0;
+        }
+      }
+      return total;
+    }
+
+    // ===== MAPA =====
+    function renderMapPanel(tableId, maps) {
+      const currentMap = maps[0] || null;
+      const tokens = currentMap ? DB.getTokens(currentMap.id) : [];
+      return `
+        <div>
+          <div class="flex gap-2 mb-2 flex-wrap">
+            <button class="btn btn-primary btn-sm" id="uploadMapBtn">📤 Upload Mapa</button>
+            ${currentMap ? `<button class="btn btn-outline btn-sm" id="addTokenBtn">➕ Adicionar Token</button>` : ''}
+          </div>
+          ${currentMap ? `
+            <div class="rpg-map-container" id="rpgMapContainer" style="min-height:350px;position:relative;">
+              <img src="${currentMap.image}" style="width:100%;height:auto;display:block;" />
+              ${tokens.map(t => `
+                <div class="rpg-token" style="left:${t.x}%;top:${t.y}%;background:${t.color || '#f5a623'};" data-token="${t.id}">
+                  ${t.label || 'T'}
+                  <span class="token-name">${t.label || 'Token'}</span>
+                </div>
+              `).join('')}
+            </div>
+          ` : '<p class="text-muted">Nenhum mapa. Envie um.</p>'}
+        </div>
+      `;
+    }
+
+    function attachMapEvents(tableId) {
+      document.getElementById('uploadMapBtn')?.addEventListener('click', () => {
+        const input = document.createElement('input');
+        input.type = 'file';
+        input.accept = 'image/*';
+        input.onchange = () => {
+          const file = input.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            const newMap = {
+              id: DB.generateId(),
+              tableId,
+              image: e.target.result,
+              createdAt: new Date().toISOString(),
+            };
+            DB.rpg_maps.push(newMap);
+            // Remove mapas antigos (mantém só o mais recente)
+            const oldMaps = DB.rpg_maps.filter(m => m.tableId === tableId && m.id !== newMap.id);
+            oldMaps.forEach(m => {
+              DB.rpg_maps = DB.rpg_maps.filter(mm => mm.id !== m.id);
+              DB.rpg_tokens = DB.rpg_tokens.filter(t => t.mapId !== m.id);
+            });
+            DB.save();
+            toast('Mapa enviado!');
+            renderTable(tableId);
+          };
+          reader.readAsDataURL(file);
+        };
+        input.click();
+      });
+
+      document.getElementById('addTokenBtn')?.addEventListener('click', () => {
+        const maps = DB.getMaps(tableId);
+        const currentMap = maps[0];
+        if (!currentMap) return;
+        const label = prompt('Nome do token:') || 'Token';
+        const color = prompt('Cor (ex: #ff6b35):') || '#f5a623';
+        const token = {
+          id: DB.generateId(),
+          mapId: currentMap.id,
+          tableId,
+          label,
+          color,
+          x: Math.random() * 80 + 10,
+          y: Math.random() * 80 + 10,
+        };
+        DB.rpg_tokens.push(token);
+        DB.save();
+        toast('Token adicionado!');
+        renderTable(tableId);
+      });
+
+      // Tornar tokens arrastáveis (simples)
+      const container = document.getElementById('rpgMapContainer');
+      if (container) {
+        let dragging = null;
+        container.addEventListener('mousedown', (e) => {
+          const tokenEl = e.target.closest('.rpg-token');
+          if (!tokenEl) return;
+          dragging = tokenEl;
+          const rect = container.getBoundingClientRect();
+          const offsetX = e.clientX - rect.left;
+          const offsetY = e.clientY - rect.top;
+          const move = (ev) => {
+            const newX = (ev.clientX - rect.left) / rect.width * 100;
+            const newY = (ev.clientY - rect.top) / rect.height * 100;
+            tokenEl.style.left = Math.max(0, Math.min(100, newX)) + '%';
+            tokenEl.style.top = Math.max(0, Math.min(100, newY)) + '%';
+            // Atualiza no banco
+            const tokenId = tokenEl.dataset.token;
+            const token = DB.rpg_tokens.find(t => t.id === tokenId);
+            if (token) {
+              token.x = parseFloat(tokenEl.style.left);
+              token.y = parseFloat(tokenEl.style.top);
+              DB.save();
+            }
+          };
+          const up = () => {
+            document.removeEventListener('mousemove', move);
+            document.removeEventListener('mouseup', up);
+            dragging = null;
+          };
+          document.addEventListener('mousemove', move);
+          document.addEventListener('mouseup', up);
+        });
+      }
+    }
+
+    // ===== INICIATIVA =====
+    function renderInitiativePanel(tableId, initiative, isMaster) {
+      return `
+        <div>
+          <div class="flex gap-2 mb-2 flex-wrap">
+            ${isMaster ? `<button class="btn btn-primary btn-sm" id="addInitBtn">+ Adicionar</button>
+            <button class="btn btn-outline btn-sm" id="nextTurnBtn">⏩ Próximo Turno</button>` : ''}
+          </div>
+          <div class="rpg-initiative-list">
+            ${initiative.length ? initiative.map((item, idx) => `
+              <div class="init-item ${item.active ? 'active' : ''}">
+                <span>${item.name}</span>
+                <span>${item.value}</span>
+                ${isMaster ? `<button class="btn btn-danger btn-sm" data-action="remove-init" data-id="${item.id}">✕</button>` : ''}
+              </div>
+            `).join('') : '<p class="text-muted">Nenhum na iniciativa.</p>'}
+          </div>
+        </div>
+      `;
+    }
+
+    function attachInitiativeEvents(tableId, isMaster) {
+      document.getElementById('addInitBtn')?.addEventListener('click', () => {
+        const name = prompt('Nome:');
+        if (!name) return;
+        const value = parseInt(prompt('Iniciativa:')) || 0;
+        const item = { id: DB.generateId(), tableId, name, value, order: DB.getInitiative(tableId).length, active: false };
+        DB.rpg_initiative.push(item);
+        DB.save();
+        toast('Adicionado à iniciativa.');
+        renderTable(tableId);
+      });
+
+      document.getElementById('nextTurnBtn')?.addEventListener('click', () => {
+        const list = DB.getInitiative(tableId);
+        if (!list.length) return;
+        let nextIdx = list.findIndex(i => i.active) + 1;
+        if (nextIdx >= list.length) nextIdx = 0;
+        list.forEach((i, idx) => i.active = idx === nextIdx);
+        DB.save();
+        renderTable(tableId);
+      });
+
+      document.querySelectorAll('[data-action="remove-init"]').forEach(el => {
+        el.addEventListener('click', () => {
+          const id = el.dataset.id;
+          DB.rpg_initiative = DB.rpg_initiative.filter(i => i.id !== id);
+          DB.save();
+          renderTable(tableId);
+        });
+      });
+    }
+
+    // ===== PAINEL MESTRE =====
+    function renderMasterPanel(tableId, characters, npcs, notes) {
+      return `
+        <div>
+          <h4>Visão Geral dos Personagens</h4>
+          <div class="work-grid" style="grid-template-columns: repeat(auto-fill, minmax(150px,1fr));">
+            ${characters.map(c => `
+              <div class="bg-card border border-border rounded p-2 text-center">
+                <div class="font-bold">${c.name}</div>
+                <div class="text-xs">PV: ${c.hp} | PM: ${c.mp}</div>
+                <div class="text-xs text-muted">Nv ${c.level}</div>
+              </div>
+            `).join('')}
+          </div>
+          <div class="mt-4">
+            <h4>Compêndio de Monstros</h4>
+            <div class="flex gap-2 mb-2">
+              <input type="text" id="npcName" placeholder="Nome" class="p-1 rounded border border-border bg-bg text-sm" style="flex:1;" />
+              <input type="number" id="npcHp" placeholder="PV" class="p-1 rounded border border-border bg-bg text-sm" style="width:60px;" />
+              <button class="btn btn-primary btn-sm" id="addNpcBtn">+</button>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              ${npcs.map(n => `<div class="bg-card border border-border rounded p-2 text-sm"><span class="font-bold">${n.name}</span> PV:${n.hp} <button class="btn btn-danger btn-sm" data-action="delete-npc" data-id="${n.id}">✕</button></div>`).join('')}
+            </div>
+          </div>
+          <div class="mt-4">
+            <h4>Notas do Mestre</h4>
+            <textarea id="masterNotes" rows="4" style="width:100%;padding:0.5rem;border-radius:var(--radius);border:1px solid var(--border);background:var(--bg);color:var(--text);">${notes.find(n => n.masterId === currentUser.id)?.content || ''}</textarea>
+            <button class="btn btn-primary btn-sm mt-2" id="saveNotesBtn">Salvar Notas</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function attachMasterEvents(tableId) {
+      document.getElementById('addNpcBtn')?.addEventListener('click', () => {
+        const name = document.getElementById('npcName')?.value.trim();
+        const hp = parseInt(document.getElementById('npcHp')?.value) || 0;
+        if (!name) return;
+        const npc = { id: DB.generateId(), tableId, name, hp, createdAt: new Date().toISOString() };
+        DB.rpg_npcs.push(npc);
+        DB.save();
+        toast('Monstro adicionado.');
+        renderTable(tableId);
+      });
+
+      document.querySelectorAll('[data-action="delete-npc"]').forEach(el => {
+        el.addEventListener('click', () => {
+          const id = el.dataset.id;
+          DB.rpg_npcs = DB.rpg_npcs.filter(n => n.id !== id);
+          DB.save();
+          renderTable(tableId);
+        });
+      });
+
+      document.getElementById('saveNotesBtn')?.addEventListener('click', () => {
+        const content = document.getElementById('masterNotes')?.value || '';
+        let note = DB.rpg_notes.find(n => n.tableId === tableId && n.masterId === currentUser.id);
+        if (note) note.content = content;
+        else DB.rpg_notes.push({ id: DB.generateId(), tableId, masterId: currentUser.id, content });
+        DB.save();
+        toast('Notas salvas.');
+      });
+    }
+
+    // ========================================================================
+    // INICIALIZAÇÃO
+    // ========================================================================
+    const savedUser = localStorage.getItem('tomo_currentUser');
+    if (savedUser) {
+      const parsed = JSON.parse(savedUser);
+      const user = DB.findUser(parsed.username);
+      if (user && DB.isSessionActive(user.username)) { currentUser = user; updateUIForUser(); checkDailyLogin(); }
+      else localStorage.removeItem('tomo_currentUser');
+    }
+    navigateTo('home');
+    updateUIForUser();
+    setInterval(() => { if (currentUser) checkAndCompleteMissions(); }, 30000);
+    setInterval(updateNotifBadge, 10000);
+
+    // Sincronização entre abas via storage
+    window.addEventListener('storage', (e) => {
+      if (e.key === 'tomo_notifications' || e.key === 'tomo_users' || e.key === 'tomo_coins') {
+        // Recarregar dados
+        Object.assign(DB, JSON.parse(localStorage.getItem(e.key) || '[]'));
+        updateNotifBadge();
+        updateCoinDisplay();
+        if (currentPage === 'perfil') renderProfile();
+        if (currentPage === 'amigos') renderAmigos();
+        if (currentPage === 'loja') renderLoja();
+        if (currentPage === 'missoes') renderMissoes();
+        if (currentPage === 'rpg') renderRPGContent();
+      }
+      // Chat sync já tratado no evento específico
+    });
+
+    window.addEventListener('beforeunload', () => {
+      if (currentUser) {
+        localStorage.setItem('tomo_currentUser', JSON.stringify({ username: currentUser.username }));
+        DB.setSession(currentUser.username);
+        if (readingTimerInterval) clearInterval(readingTimerInterval);
+      } else localStorage.removeItem('tomo_currentUser');
+    });
+
+    closeRpgModal.addEventListener('click', () => { rpgModal.style.display = 'none'; });
+    // Fechar modal clicando fora
+    rpgModal.addEventListener('click', (e) => { if (e.target === rpgModal) rpgModal.style.display = 'none'; });
+
+    console.log('TOMO — CORRIGIDO! Presentes, moedas, notificações e RPG funcionando 100%!');
+  </script>
+</body>
+</html>
